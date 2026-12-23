@@ -1,0 +1,676 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Rupal Technologies Limited — Strict 65 / 25 / 10 Brand System + Tonal Relatives */
+  --color-crimson: var(--brand-crimson);
+  --color-crimson-hover: var(--brand-crimson-hover);
+  --color-crimson-bright: var(--brand-crimson-ink);
+  --color-crimson-soft: var(--brand-crimson-soft);
+  --color-crimson-text: var(--brand-crimson-text);
+
+  --color-deep-black: #0b0b0b;
+  --color-charcoal: #141416;
+  --color-graphite: #222225;
+
+  /* Theme-adaptive semantic surfaces & ink */
+  --color-canvas: var(--bg-canvas);
+  --color-subtle: var(--bg-subtle);
+  --color-card: var(--bg-card);
+  --color-card-elevated: var(--bg-card-elevated);
+  --color-contrast: var(--bg-contrast);
+  --color-contrast-card: var(--bg-contrast-card);
+
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-muted: var(--ink-muted);
+  --color-muted-dark: #b8b8c0;
+  --color-surface: var(--bg-subtle);
+  --color-hairline: var(--divider-subtle);
+  --color-hairline-dark: rgba(255, 255, 255, 0.08);
+
+  /* Sculpted Shadow Elevation Tokens (Replacing Borders) */
+  --shadow-rupal-xs: var(--shadow-xs);
+  --shadow-rupal-sm: var(--shadow-sm);
+  --shadow-rupal-md: var(--shadow-md);
+  --shadow-rupal-lg: var(--shadow-lg);
+  --shadow-rupal-crimson: var(--shadow-crimson);
+  --shadow-rupal-hover: var(--shadow-hover);
+
+  /* Typography */
+  --font-display: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* =========================================================================
+   Dual-Theme Color Scheme Tokens (Modern Web Guidance)
+   Supports: System default, explicit Light override, explicit Dark override.
+   Strictly limited to Premium White, Deep Black, Crimson Red & tonal relatives.
+   ========================================================================= */
+:root {
+  color-scheme: light dark;
+
+  /* Brand Crimson */
+  --brand-crimson: #b3001b;
+  --brand-crimson-hover: #8f0015;
+  --brand-crimson-ink: #ff334e;
+
+  /* Default Light Palette */
+  --bg-canvas: #ffffff;
+  --bg-subtle: #f5f5f6;
+  --bg-card: #ffffff;
+  --bg-card-elevated: #ffffff;
+  --bg-contrast: #0b0b0b;
+  --bg-contrast-card: #141416;
+  --bg-header: rgba(255, 255, 255, 0.9);
+  --bg-input: #f8f8f9;
+  --bg-input-focus: #ffffff;
+  --bg-grid-line: rgba(11, 11, 11, 0.035);
+
+  --ink-primary: #0b0b0b;
+  --ink-secondary: #2c2c31;
+  --ink-muted: #52525a;
+  --brand-crimson-text: #b3001b;
+  --brand-crimson-soft: rgba(179, 0, 27, 0.075);
+  --divider-subtle: rgba(11, 11, 11, 0.07);
+
+  /* Sculpted Layered Light Shadows */
+  --shadow-xs:
+    0 1px 2px rgba(11, 11, 11, 0.05),
+    0 2px 6px rgba(11, 11, 11, 0.04);
+  --shadow-sm:
+    0 2px 8px rgba(11, 11, 11, 0.06),
+    0 8px 20px -6px rgba(11, 11, 11, 0.07);
+  --shadow-md:
+    0 6px 18px -4px rgba(11, 11, 11, 0.08),
+    0 18px 36px -12px rgba(11, 11, 11, 0.11);
+  --shadow-lg:
+    0 14px 34px -8px rgba(11, 11, 11, 0.14),
+    0 32px 64px -20px rgba(11, 11, 11, 0.16);
+  --shadow-hover:
+    0 10px 26px -6px rgba(179, 0, 27, 0.14),
+    0 22px 44px -14px rgba(11, 11, 11, 0.16);
+  --shadow-crimson:
+    0 6px 18px -4px rgba(179, 0, 27, 0.38),
+    0 14px 30px -10px rgba(179, 0, 27, 0.28);
+
+  --scrollbar-track: #f0f0f2;
+  --scrollbar-thumb: #6f6f77;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  accent-color: var(--brand-crimson);
+}
+
+/* Follow OS dark preference when user has not pinned light */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --bg-canvas: #0b0b0b;
+    --bg-subtle: #111113;
+    --bg-card: #161619;
+    --bg-card-elevated: #1c1c20;
+    --bg-contrast: #070708;
+    --bg-contrast-card: #141416;
+    --bg-header: rgba(11, 11, 11, 0.9);
+    --bg-input: #141417;
+    --bg-input-focus: #1b1b1f;
+    --bg-grid-line: rgba(255, 255, 255, 0.032);
+
+    --ink-primary: #f5f5f7;
+    --ink-secondary: #dedee3;
+    --ink-muted: #a6a6b0;
+    --brand-crimson-text: #ff4760;
+    --brand-crimson-soft: rgba(179, 0, 27, 0.2);
+    --divider-subtle: rgba(255, 255, 255, 0.08);
+
+    --shadow-xs:
+      0 2px 6px rgba(0, 0, 0, 0.45),
+      0 0 0 1px rgba(255, 255, 255, 0.04);
+    --shadow-sm:
+      0 6px 18px rgba(0, 0, 0, 0.55),
+      0 2px 6px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    --shadow-md:
+      0 12px 30px rgba(0, 0, 0, 0.65),
+      0 4px 12px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --shadow-lg:
+      0 22px 54px rgba(0, 0, 0, 0.78),
+      0 8px 20px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    --shadow-hover:
+      0 16px 38px rgba(0, 0, 0, 0.72),
+      0 8px 26px rgba(179, 0, 27, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --shadow-crimson:
+      0 8px 24px -2px rgba(179, 0, 27, 0.52),
+      0 18px 36px -8px rgba(0, 0, 0, 0.7);
+
+    --scrollbar-track: #141416;
+    --scrollbar-thumb: #62626b;
+  }
+}
+
+/* Explicit dark override */
+:root[data-theme="dark"],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+
+  --bg-canvas: #0b0b0b;
+  --bg-subtle: #111113;
+  --bg-card: #161619;
+  --bg-card-elevated: #1c1c20;
+  --bg-contrast: #070708;
+  --bg-contrast-card: #141416;
+  --bg-header: rgba(11, 11, 11, 0.9);
+  --bg-input: #141417;
+  --bg-input-focus: #1b1b1f;
+  --bg-grid-line: rgba(255, 255, 255, 0.032);
+
+  --ink-primary: #f5f5f7;
+  --ink-secondary: #dedee3;
+  --ink-muted: #a6a6b0;
+  --brand-crimson-text: #ff4760;
+  --brand-crimson-soft: rgba(179, 0, 27, 0.2);
+  --divider-subtle: rgba(255, 255, 255, 0.08);
+
+  --shadow-xs:
+    0 2px 6px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-sm:
+    0 6px 18px rgba(0, 0, 0, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-md:
+    0 12px 30px rgba(0, 0, 0, 0.65),
+    0 4px 12px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-lg:
+    0 22px 54px rgba(0, 0, 0, 0.78),
+    0 8px 20px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --shadow-hover:
+    0 16px 38px rgba(0, 0, 0, 0.72),
+    0 8px 26px rgba(179, 0, 27, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-crimson:
+    0 8px 24px -2px rgba(179, 0, 27, 0.52),
+    0 18px 36px -8px rgba(0, 0, 0, 0.7);
+
+  --scrollbar-track: #141416;
+  --scrollbar-thumb: #62626b;
+}
+
+:root[data-theme="light"],
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    transition: background-color 0.28s ease, color 0.28s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--brand-crimson);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-crimson-text);
+    outline-offset: 2px;
+  }
+
+  .dark-surface :focus-visible,
+  footer :focus-visible {
+    outline-color: #ff4760;
+  }
+}
+
+/* Header adaptive glass background */
+.rupal-header-surface {
+  background-color: var(--bg-header);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Logo auto-adaptive tokens */
+.rupal-logo-auto .logo-word {
+  color: var(--ink-primary);
+}
+.rupal-logo-auto .logo-sub {
+  color: var(--ink-secondary);
+}
+.rupal-logo-auto .logo-divider {
+  background-color: var(--ink-primary);
+  opacity: 0.4;
+}
+.rupal-logo-auto .logo-swoosh {
+  fill: var(--ink-primary);
+}
+.rupal-logo-auto .logo-red {
+  fill: var(--brand-crimson-text);
+}
+
+/* Visually hidden utility (keeps content in the accessibility tree) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Skip to content link */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  background-color: #0b0b0b;
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  box-shadow: var(--shadow-crimson);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Subtle architectural grid texture */
+.arch-grid {
+  background-image:
+    linear-gradient(to right, var(--bg-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bg-grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.arch-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Native below-the-fold render deferral */
+.lazy-defer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+/* Shadow-based elevated cards (Zero Borders) */
+.rupal-card {
+  background-color: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+  border-radius: 0.75rem;
+}
+
+.rupal-card-elevated {
+  background-color: var(--bg-card-elevated);
+  box-shadow: var(--shadow-md);
+  border-radius: 0.875rem;
+}
+
+.rupal-dark-card {
+  background-color: #141416;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.55),
+    0 2px 8px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  border-radius: 0.75rem;
+}
+
+/* Modern native <details>/<summary> accordion — Shadow-based, Zero Borders */
+.rupal-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.rupal-accordion details {
+  background-color: var(--bg-card);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-xs);
+  padding-inline: 1.5rem;
+  transition: box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.rupal-accordion details:hover,
+.rupal-accordion details[open] {
+  box-shadow: var(--shadow-md);
+}
+
+.rupal-accordion summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  padding-block: 1.25rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  color: var(--ink-primary);
+  transition: color 0.18s ease;
+}
+
+.rupal-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.rupal-accordion summary:hover {
+  color: var(--brand-crimson-text);
+}
+
+.rupal-accordion summary .accordion-chevron {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  flex-shrink: 0;
+  margin-block-start: 0.2rem;
+  color: var(--brand-crimson-text);
+  rotate: -90deg;
+}
+
+.rupal-accordion details[open] > summary .accordion-chevron {
+  rotate: 0deg;
+}
+
+.rupal-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.rupal-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rupal-accordion summary .accordion-chevron {
+    transition: rotate 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .rupal-accordion details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.3s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Modern accessible form controls — Shadow-only (Zero Borders, Strict Palette) */
+.rupal-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  font-size: max(1rem, 1em);
+  line-height: 1.45;
+  color: var(--ink-primary);
+  background-color: var(--bg-input);
+  border: 0;
+  border-radius: 0.5rem;
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.rupal-input::placeholder {
+  color: var(--ink-muted);
+  opacity: 0.78;
+}
+
+.rupal-input:hover {
+  background-color: var(--bg-input-focus);
+  box-shadow: var(--shadow-xs);
+}
+
+.rupal-input:focus-visible {
+  outline: 2px solid var(--brand-crimson-text);
+  outline-offset: 2px;
+  background-color: var(--bg-input-focus);
+  box-shadow: var(--shadow-sm);
+}
+
+.rupal-input:is(:user-invalid, .user-invalid-fallback),
+.rupal-input[aria-invalid="true"] {
+  background-color: var(--brand-crimson-soft);
+  box-shadow:
+    0 0 0 2px var(--brand-crimson-text),
+    var(--shadow-xs);
+}
+
+/* Strict monochrome confirmation on valid touched inputs (no green) */
+.rupal-input:is(:user-valid):not([data-empty="true"]) {
+  box-shadow:
+    0 0 0 1.5px var(--ink-primary),
+    var(--shadow-xs);
+}
+
+@media (pointer: coarse) {
+  .rupal-input {
+    min-height: 52px;
+  }
+}
+
+/* Theme toggle animated pill track */
+.theme-toggle-track {
+  background-color: var(--bg-subtle);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.16), var(--shadow-xs);
+}
+
+.theme-toggle-thumb {
+  background-color: var(--ink-primary);
+  color: var(--bg-canvas);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Carousel native horizontal scroll snap (Modern Web Guidance) */
+.carousel-track {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: manipulation;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carousel-track {
+    scroll-behavior: smooth;
+  }
+}
+
+/* =========================================================================
+   World-Class Compositor-Only Motion Choreography
+   All animations respect prefers-reduced-motion and keep content visible.
+   ========================================================================= */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroScale {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes crimsonSweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes floatSubtle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes shimmerPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.skeleton-pulse {
+  background-color: var(--bg-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton-pulse {
+    animation: shimmerPulse 1.6s ease-in-out infinite;
+  }
+
+  .animate-hero-rise {
+    animation: heroRise 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-hero-rise-delay-1 {
+    animation: heroRise 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  }
+
+  .animate-hero-rise-delay-2 {
+    animation: heroRise 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  }
+
+  .animate-hero-rise-delay-3 {
+    animation: heroRise 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  }
+
+  .animate-hero-scale {
+    animation: heroScale 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+  }
+
+  .animate-crimson-sweep {
+    transform-origin: left center;
+    animation: crimsonSweep 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+  }
+
+  .animate-float-subtle {
+    animation: floatSubtle 7s ease-in-out infinite;
+  }
+
+  /* Reveal choreography (only hides when JS marks element pending) */
+  .reveal-node[data-reveal="hidden"] {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+
+  .reveal-node[data-reveal="visible"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .image-zoom-hover img {
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .image-zoom-hover:hover img {
+    transform: scale(1.045);
+  }
+
+  .card-lift {
+    transition:
+      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.25s ease;
+  }
+
+  .card-lift:hover {
+    transform: translate3d(0, -4px, 0);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .btn-crimson-glow {
+    box-shadow: var(--shadow-crimson);
+    transition:
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.2s ease,
+      box-shadow 0.22s ease;
+  }
+
+  .btn-crimson-glow:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+
+  .btn-crimson-glow:active {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-node {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
