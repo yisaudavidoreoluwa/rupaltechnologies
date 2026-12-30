@@ -11,16 +11,18 @@ import {
   Code2,
   Cpu,
   Database,
+  ExternalLink,
   Palette,
   ShieldCheck,
 } from "lucide-react";
 import { getServiceBySlug, services, type ServiceItem } from "@/data/services";
 import { getCompletedProjectBySlug } from "@/lib/github";
 import { buildMetadata } from "@/lib/seo";
-import { siteConfig } from "@/lib/site-config";
+import { getWhatsAppUrl, siteConfig } from "@/lib/site-config";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -155,18 +157,23 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               </div>
 
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link
-                  href={`/contact?service=${service.slug}`}
+                <a
+                  href={getWhatsAppUrl(
+                    `Hello Rupal Technologies Limited, I would like to discuss ${service.title}.`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="btn-crimson-glow inline-flex min-h-[52px] items-center gap-2 rounded-lg bg-crimson px-7 py-3.5 text-sm font-semibold text-white hover:bg-crimson-hover"
                 >
-                  Discuss Your Project
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                  <WhatsAppIcon className="h-4 w-4" />
+                  Discuss {service.shortTitle}
+                </a>
                 <Link
                   href="/work"
                   className="inline-flex min-h-[52px] items-center gap-2 rounded-lg bg-card px-6 py-3.5 text-sm font-semibold text-ink shadow-rupal-sm transition-all hover:text-crimson-text hover:shadow-rupal-md"
                 >
-                  Explore Live Projects
+                  Explore Projects
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -293,7 +300,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             <div className="grid items-center gap-10 lg:grid-cols-12">
               <div className="lg:col-span-6">
                 <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#ff4760]">
-                  Related Shipped Project
+                  Related Implementation
                 </p>
                 <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.02em] sm:text-4xl">
                   {relatedProject.title}
@@ -301,13 +308,26 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 <p className="mt-4 text-base leading-relaxed text-muted-dark">
                   {relatedProject.summary}
                 </p>
-                <Link
-                  href={`/work/${relatedProject.slug}`}
-                  className="btn-crimson-glow mt-7 inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-crimson px-6 py-3 text-sm font-semibold text-white hover:bg-crimson-hover"
-                >
-                  Inspect Shipped Project
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                <div className="mt-7 flex flex-wrap gap-3">
+                  {relatedProject.liveUrl && (
+                    <a
+                      href={relatedProject.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-crimson-glow inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-crimson px-6 py-3 text-sm font-semibold text-white hover:bg-crimson-hover"
+                    >
+                      Visit Live Site
+                      <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  )}
+                  <Link
+                    href={`/work/${relatedProject.slug}`}
+                    className="rupal-dark-card inline-flex min-h-[48px] items-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold text-white hover:bg-[#1e1e22]"
+                  >
+                    Overview
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
               <div className="lg:col-span-6">
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#141416] shadow-rupal-lg">
@@ -360,8 +380,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
       <CtaBanner
         eyebrow={`Start with ${service.shortTitle}`}
-        primaryLabel={`Discuss ${service.shortTitle}`}
-        primaryHref={`/contact?service=${service.slug}`}
+        whatsappMessage={`Hello Rupal Technologies Limited, I would like to discuss ${service.title}.`}
       />
     </>
   );

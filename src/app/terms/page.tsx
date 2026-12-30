@@ -35,9 +35,7 @@ export default function TermsPage() {
             </h2>
             <p className="mt-3">
               By accessing {siteConfig.url}, you agree to be bound by these
-              Terms of Service and all applicable laws and regulations. If you
-              do not agree with any part of these terms, please refrain from
-              using this website.
+              Terms of Service and all applicable laws and regulations.
             </p>
           </section>
 
@@ -47,11 +45,11 @@ export default function TermsPage() {
             </h2>
             <p className="mt-3">
               All content on this website—including service descriptions,
-              completed project summaries, and engineering articles—is provided
-              for general informational purposes only. Specific project scopes,
-              service-level commitments, intellectual property transfers, and
-              pricing are governed exclusively by executed written agreements
-              between {siteConfig.name} and its clients.
+              product summaries, live deployment links, and engineering articles
+              —is provided for general informational purposes. Project scopes,
+              intellectual property transfers, and commercial terms are governed
+              exclusively by signed written agreements between {siteConfig.name}{" "}
+              and its partners.
             </p>
           </section>
 
@@ -60,43 +58,20 @@ export default function TermsPage() {
               3. Intellectual Property
             </h2>
             <p className="mt-3">
-              Unless otherwise stated, the branding, logo mark, text, graphics,
-              layout, and original editorial content on this website are the
-              intellectual property of {siteConfig.name}. You may not reproduce,
-              republish, or redistribute site materials without prior written
-              consent.
+              The branding, logo mark, original visuals, copy, layout, and
+              proprietary software showcases presented on this website remain
+              the intellectual property of {siteConfig.name} unless explicitly
+              transferred under contract.
             </p>
           </section>
 
           <section className="rounded-2xl bg-card p-7 shadow-rupal-sm">
             <h2 className="font-display text-xl font-bold text-ink">
-              4. Acceptable Use
+              4. Governing Law &amp; Inquiries
             </h2>
             <p className="mt-3">
-              You agree not to attempt unauthorized access to any portion of
-              this website, submit malicious or fraudulent inquiries, or disrupt
-              website availability or security controls.
-            </p>
-          </section>
-
-          <section className="rounded-2xl bg-card p-7 shadow-rupal-sm">
-            <h2 className="font-display text-xl font-bold text-ink">
-              5. Limitation of Liability &amp; Governing Law
-            </h2>
-            <p className="mt-3">
-              To the fullest extent permitted by law, {siteConfig.name} shall
-              not be liable for indirect or consequential damages arising from
-              the use of this informational website. These terms are governed by
-              the laws of the Federal Republic of Nigeria.
-            </p>
-          </section>
-
-          <section className="rounded-2xl bg-card p-7 shadow-rupal-sm">
-            <h2 className="font-display text-xl font-bold text-ink">
-              6. Inquiries
-            </h2>
-            <p className="mt-3">
-              Questions regarding these terms may be sent to{" "}
+              These terms are governed by the laws of the Federal Republic of
+              Nigeria. Questions may be directed to{" "}
               <a
                 href={`mailto:${siteConfig.email}`}
                 className="font-semibold text-crimson-text underline underline-offset-2"

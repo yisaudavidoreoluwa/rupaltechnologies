@@ -76,27 +76,27 @@ export const whyChooseRupal: WhyChooseItem[] = [
   },
   {
     index: "02",
-    title: "Expert Development Team",
+    title: "Proven Product Delivery",
     description:
-      "Multidisciplinary architects, engineers, cloud specialists, and product designers aligned around craft.",
+      "Real shipped platforms spanning FinTech social networks, multi-agent AI, academic SaaS, security registries, and EdTech PWAs.",
   },
   {
     index: "03",
     title: "Timely Delivery",
     description:
-      "Milestone-driven execution with transparent sprint demos, clear ownership, and proactive communication.",
+      "Milestone-driven execution with live preview builds, clear ownership, and direct founder-level communication.",
   },
   {
     index: "04",
-    title: "Client-Focused Approach",
+    title: "Collaboration-Focused Approach",
     description:
-      "Every technical decision traces directly back to business goals, user clarity, and total cost of ownership.",
+      "Structured for client builds, joint ventures, technical partnerships, and investor-ready product execution.",
   },
   {
     index: "05",
     title: "Scalable for Growth",
     description:
-      "Modular codebases, cloud-native infrastructure, and sound database design ready for tomorrow's demand.",
+      "Modular codebases, cloud-native infrastructure, and hardened database security ready for tomorrow's demand.",
   },
 ];
 
@@ -106,7 +106,7 @@ export const deliveryProcess: ProcessStep[] = [
     title: "Discover",
     subtitle: "Clarity before code",
     description:
-      "We align stakeholders, map real workflows, evaluate existing systems, and define measurable success criteria before committing engineering cycles.",
+      "We align stakeholders directly on WhatsApp or email, map real workflows, and define measurable success criteria before committing engineering cycles.",
     outputs: ["Scope & Risk Brief", "User Journey Map", "Technical Constraints"],
   },
   {
@@ -114,7 +114,7 @@ export const deliveryProcess: ProcessStep[] = [
     title: "Architect",
     subtitle: "Sound foundations",
     description:
-      "Senior engineers and designers establish system boundaries, data schemas, security controls, and interactive UI prototypes for early validation.",
+      "We establish system boundaries, database schemas, security policies (RLS/Auth), and crisp UI direction for early alignment.",
     outputs: ["System Architecture", "Design System Tokens", "Delivery Roadmap"],
   },
   {
@@ -122,16 +122,16 @@ export const deliveryProcess: ProcessStep[] = [
     title: "Engineer",
     subtitle: "Iterative craftsmanship",
     description:
-      "Development progresses in crisp two-week increments with automated tests, code reviews, security checks, and live staging builds you can inspect.",
-    outputs: ["Working Staging Builds", "Automated QA Suites", "CI/CD Pipelines"],
+      "Development progresses in focused increments with live preview links, security checks, and transparent milestone updates.",
+    outputs: ["Live Preview Builds", "Automated QA Checks", "Deployment Pipelines"],
   },
   {
     step: "04",
     title: "Scale",
     subtitle: "Durable operations",
     description:
-      "We orchestrate calm production launches, instrument observability and alerts, hand over clean documentation, and remain available as you grow.",
-    outputs: ["Launch Runbooks", "Observability Dashboards", "Team Enablement"],
+      "We launch cleanly to production, instrument reliability and alerts, and stay ready as your platform expands.",
+    outputs: ["Production Launch", "Observability Setup", "Ongoing Collaboration"],
   },
 ];
 
@@ -139,66 +139,66 @@ export const priorityIndustries: IndustryItem[] = [
   {
     name: "FinTech & Financial Services",
     description:
-      "Ledger-grade settlement platforms, customer onboarding portals, reconciliation automation, and secure API ecosystems.",
+      "Social-credit lending engines, in-feed P2P transfers, payment rails, WebAuthn security, and hardened financial ledgers.",
     iconName: "Landmark",
   },
   {
-    name: "Enterprise & B2B Platforms",
+    name: "AI & Intelligent Automation",
     description:
-      "Internal workflow suites, multi-tenant SaaS products, executive analytics dashboards, and legacy system modernization.",
+      "Multi-agent orchestration workspaces, sandboxed execution engines, document-ready AI SaaS, and messaging automation.",
+    iconName: "Layers",
+  },
+  {
+    name: "Education & Campus Tech",
+    description:
+      "Academic research AI tools, educator social PWAs, study streak engagement, and unified digital campus hubs.",
     iconName: "Building2",
   },
   {
-    name: "Logistics & Supply Chain",
+    name: "Security & Asset Verification",
     description:
-      "Fleet telemetry portals, automated manifest processing, route exception workflows, and mobile field operations apps.",
+      "Optical IMEI scanning, anti-theft device registries, cryptographic ownership deeds, and stealth safety protocols.",
     iconName: "Truck",
   },
   {
-    name: "Healthcare & Digital Health",
+    name: "Commerce & Brand Platforms",
     description:
-      "Accessible patient portals, appointment and intake workflows, privacy-first record systems, and clinical dashboards.",
-    iconName: "HeartPulse",
-  },
-  {
-    name: "Commerce & Digital Retail",
-    description:
-      "Fast multi-channel storefronts, inventory synchronization engines, checkout integrations, and customer retention tools.",
+      "High-contrast corporate platforms, interactive portfolios, ultra-fast micro-sites, and edge-deployed storefronts.",
     iconName: "ShoppingBag",
   },
   {
-    name: "Growing SMEs & Ventures",
+    name: "Healthcare & Digital Services",
     description:
-      "Flagship product launches, brand-elevating corporate platforms, and practical cloud and AI foundations built to scale.",
-    iconName: "Layers",
+      "Accessible patient-friendly portals, privacy-first workflow apps, and dependable operational dashboards.",
+    iconName: "HeartPulse",
   },
 ];
 
 export const homeFaqs: FaqItem[] = [
   {
-    question: "Where is Rupal Technologies Limited based, and do you work internationally?",
+    question: "How do I start a project or collaboration with Rupal Technologies Limited?",
     answer:
-      "Our Head Office is in Lagos, Nigeria, and we collaborate seamlessly with organizations across Africa, Europe, North America, and the Middle East using structured remote-first delivery, clear documentation, and overlapping working hours.",
+      "Connect directly via WhatsApp (wa.me/+2347031452351), mobile (+234 703 145 2351), or email rupalinvestor@gmail.com. Share a short overview of your idea, timeline, or collaboration goal and we will respond directly with next steps.",
   },
   {
-    question: "How do we start a project or advisory engagement?",
+    question: "Are you open to partnerships, joint ventures, and investor conversations?",
     answer:
-      "Submit an inquiry through our Partner With Us form, email info@rupaltechnologies.com, or call/message +234 703 145 2351. We respond within one business day to schedule a focused discovery conversation and outline recommended next steps.",
+      "Yes. We welcome software implementation contracts, technical co-building partnerships, live private product demos, and strategic investor inquiries through rupalinvestor@gmail.com or WhatsApp.",
   },
   {
-    question: "What engagement models do you offer?",
+    question: "Why don't you list source code links alongside your projects?",
     answer:
-      "Depending on your goals, we work through fixed-scope discovery & architecture sprints, milestone-based end-to-end product delivery, dedicated cross-functional engineering squads, or ongoing cloud, security, and technical advisory retainers.",
+      "To protect proprietary intellectual property, client confidentiality, and platform security, we showcase live deployment links and architectural summaries publicly while keeping source code private. Private platform walkthroughs are available on request.",
   },
   {
-    question: "Who owns the code, designs, and cloud infrastructure?",
+    question: "Where is Rupal Technologies Limited based, and do you work globally?",
     answer:
-      "You do. Every custom codebase, Figma design system, database schema, and Infrastructure-as-Code repository created under our agreement transfers cleanly to your organization with full documentation.",
+      "Headquartered in Lagos, Nigeria, we collaborate remotely and on-site with founders, businesses, and institutions across Africa, Europe, North America, and the Middle East.",
   },
   {
-    question: "Can you improve or rescue an existing software platform?",
+    question: "Who owns custom software built under a client engagement?",
     answer:
-      "Yes. Many engagements begin with an independent codebase, performance, or cloud architecture audit—identifying quick stability wins alongside a practical modernization roadmap that keeps your business running.",
+      "Under executed project agreements, clients retain full ownership of the custom deliverables created specifically for their organization.",
   },
 ];
 
@@ -206,22 +206,22 @@ export const engineeringPrinciples = [
   {
     title: "Clarity Over Complexity",
     description:
-      "Simple, readable systems outlast clever abstractions. We choose technologies that teams can operate confidently years after launch.",
+      "Simple, readable systems outlast clever abstractions. We choose technologies teams can operate confidently years after launch.",
   },
   {
     title: "Security by Architecture",
     description:
-      "Least-privilege access, encrypted transport, input validation, and auditable state changes are foundational—never bolted on at the end.",
+      "Passkeys, Row Level Security, tenant isolation, and auditable state changes are foundational—never bolted on at the end.",
   },
   {
     title: "Radical Honesty on Scope & Risk",
     description:
-      "We surface trade-offs, technical constraints, and timeline realities early so executive stakeholders can make informed decisions.",
+      "We surface trade-offs, technical constraints, and timeline realities early so stakeholders make decisive, informed choices.",
   },
   {
-    title: "Zero Vendor Lock-In",
+    title: "Built for Real Impact",
     description:
-      "Clean documentation, standard tooling, and open handover practices ensure your internal teams always stay in command of your technology.",
+      "We build not just for attention, but to solve tangible operational problems cleanly across web, mobile, and AI.",
   },
 ];
 
@@ -232,8 +232,8 @@ export const careerTracks: CareerTrack[] = [
     discipline: "Software Engineering",
     location: "Lagos / Hybrid · Remote",
     summary:
-      "Architect and deliver production web platforms and APIs using TypeScript, Next.js, Node.js, and PostgreSQL with strong automated testing discipline.",
-    skills: ["TypeScript", "Next.js", "Node.js", "PostgreSQL", "System Design"],
+      "Architect and deliver production web platforms and APIs using TypeScript, Next.js, Node.js, and Supabase PostgreSQL.",
+    skills: ["TypeScript", "Next.js", "Node.js", "Supabase", "System Design"],
   },
   {
     id: "ai-automation-engineer",
@@ -241,25 +241,25 @@ export const careerTracks: CareerTrack[] = [
     discipline: "AI & Automation",
     location: "Lagos / Hybrid · Remote",
     summary:
-      "Build grounded RAG workflows, document extraction pipelines, and reliable event-driven enterprise automations in Python.",
-    skills: ["Python", "FastAPI", "LLM Orchestration", "pgvector", "Evaluation"],
+      "Build multi-agent orchestration pipelines, document-ready AI SaaS, and reliable messaging automations.",
+    skills: ["TypeScript", "Python", "Gemini AI", "Sandboxes", "Evaluation"],
   },
   {
-    id: "cloud-devops-engineer",
-    title: "Cloud & DevSecOps Engineer",
-    discipline: "Cloud Solutions",
+    id: "cloud-database-engineer",
+    title: "Cloud & Database Engineer",
+    discipline: "Cloud & Data",
     location: "Lagos / Hybrid · Remote",
     summary:
-      "Design Infrastructure-as-Code environments, CI/CD security gates, and observable multi-AZ deployments across AWS, GCP, or Azure.",
-    skills: ["Terraform", "Docker", "AWS / GCP", "GitHub Actions", "Observability"],
+      "Harden PostgreSQL Row Level Security, Firestore rules, edge deployments, and observable cloud infrastructure.",
+    skills: ["PostgreSQL", "RLS", "Vercel", "Docker", "Firebase"],
   },
   {
     id: "product-ui-ux-designer",
-    title: "Senior Product Designer (UI/UX)",
+    title: "Product Designer (UI/UX)",
     discipline: "Digital Experience",
     location: "Lagos / Hybrid · Remote",
     summary:
-      "Craft high-contrast enterprise interfaces, accessible design systems, and validated user journeys in close partnership with engineering.",
-    skills: ["Figma", "Design Systems", "WCAG 2.2 AA", "Prototyping", "UX Research"],
+      "Craft high-contrast monochrome-and-crimson interfaces, accessible design systems, and crisp mobile-first journeys.",
+    skills: ["UI/UX", "Design Systems", "WCAG 2.2 AA", "Dark/Light Tokens"],
   },
 ];

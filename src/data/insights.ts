@@ -32,9 +32,9 @@ export const insights: InsightArticle[] = [
     publishedAt: "2026-11-18",
     readingTime: "6 min read",
     relatedServiceSlug: "software-engineering",
-    image: "/images/service-engineering.jpg",
+    image: "/images/rupal-studio.jpg",
     imageAlt:
-      "Minimalist daylight software engineering studio displaying clean enterprise architecture diagrams",
+      "Rupal Technologies Limited software engineering studio with monochrome and crimson display architecture",
     keyTakeaways: [
       "Design APIs and background jobs to be idempotent so retries never corrupt state.",
       "Optimize frontend payloads and caching for variable mobile bandwidth from day one.",
@@ -71,7 +71,7 @@ export const insights: InsightArticle[] = [
       {
         heading: "Treat performance as an accessibility and trust feature",
         paragraphs: [
-          "Fast, calm software conveys institutional authority. Server-rendered content, compressed modern imagery (AVIF/WebP), disciplined JavaScript bundle sizes, and graceful loading states ensure executives on fiber broadband and field operators on 3G connections experience the same clarity.",
+          "Fast, calm software conveys institutional authority. Server-rendered content, compressed modern imagery (AVIF/WebP), disciplined JavaScript bundle sizes, and graceful loading states ensure executives on fiber broadband and field operators on mobile networks experience the same clarity.",
         ],
       },
     ],
@@ -94,9 +94,9 @@ export const insights: InsightArticle[] = [
     publishedAt: "2026-10-29",
     readingTime: "5 min read",
     relatedServiceSlug: "ai-and-automation",
-    image: "/images/service-ai-cloud.jpg",
+    image: "/images/rupal-ai.jpg",
     imageAlt:
-      "Precision matte-black compute hardware illuminated by a crisp crimson optical accent line",
+      "Rupal Technologies Limited obsidian and crimson 3D AI orchestration stage",
     keyTakeaways: [
       "Automate repetitive, document-heavy workflows before building open-ended autonomous agents.",
       "Ground AI responses in verified internal sources with explicit citations.",
@@ -107,32 +107,32 @@ export const insights: InsightArticle[] = [
       {
         heading: "Start from the bottleneck, not the model",
         paragraphs: [
-          "Too many AI initiatives begin with a tool demo looking for a problem. Productive automation works in reverse: examine where skilled employees lose hours each week re-keying invoices, triaging support messages, reconciling CSV exports, or hunting through policy folders for answers.",
-          "Often the highest-return workflow pairs deterministic business rules with targeted AI extraction or summarization—delivering predictable savings within weeks rather than waiting quarters for speculative research.",
+          "Too many AI initiatives begin with a tool demo looking for a problem. Productive automation works in reverse: examine where skilled employees lose hours each week re-keying documents, triaging messages, reconciling exports, or searching policy folders for answers.",
+          "Often the highest-return workflow pairs deterministic business rules with targeted AI extraction or summarization—delivering predictable savings quickly.",
         ],
       },
       {
         heading: "Architecting trustworthy retrieval and structured outputs",
         paragraphs: [
-          "Enterprise knowledge assistants must respect the same permissions and confidentiality boundaries as your core applications. Access-controlled retrieval-augmented generation (RAG) ensures answers cite authoritative documents the requesting employee is cleared to read.",
-          "Whenever AI feeds a downstream workflow—such as populating an ERP record or routing a customer request—require strict structured JSON outputs verified against schema validation rules before any database write executes.",
+          "Enterprise knowledge assistants must respect the same permissions and confidentiality boundaries as your core applications. Access-controlled retrieval ensures answers cite authoritative documents the requesting user is cleared to read.",
+          "Whenever AI feeds a downstream workflow, require strict structured outputs verified against schema validation rules before any database write executes.",
         ],
         bullets: [
           "Separate read-only assistance from state-changing actions requiring explicit confirmation.",
           "Version prompts, model identifiers, and retrieval settings alongside application code.",
-          "Maintain a curated benchmark dataset to catch accuracy regressions before updating models.",
+          "Maintain benchmark datasets to catch quality regressions before updating models.",
         ],
       },
       {
         heading: "Governance, privacy, and unit economics",
         paragraphs: [
-          "Responsible deployment requires clear data-handling agreements, zero unintended retention of confidential inputs, and continuous telemetry tracking token spend per completed task. When executives can inspect both quality scores and unit cost side by side, AI transitions cleanly from experiment to durable operational infrastructure.",
+          "Responsible deployment requires clear data-handling boundaries, tenant isolation, and continuous tracking of cost per completed task. When executives can inspect quality and unit cost side by side, AI transitions cleanly from experiment to durable infrastructure.",
         ],
       },
     ],
     metaTitle: "Practical AI & Automation Workflows for Enterprises",
     metaDescription:
-      "A pragmatic guide to high-ROI enterprise AI automation, access-controlled RAG, structured extraction, and human-in-the-loop governance.",
+      "A pragmatic guide to high-ROI enterprise AI automation, access-controlled retrieval, structured extraction, and human-in-the-loop governance.",
     keywords: [
       "enterprise AI automation",
       "practical RAG architecture",
@@ -150,12 +150,12 @@ export const insights: InsightArticle[] = [
     publishedAt: "2026-09-14",
     readingTime: "6 min read",
     relatedServiceSlug: "cloud-solutions",
-    image: "/images/hq-architecture.jpg",
+    image: "/images/rupal-cloud.jpg",
     imageAlt:
-      "Modern dark-glass corporate headquarters at twilight representing resilient enterprise cloud architecture",
+      "Rupal Technologies Limited matte-black anodized modular server architecture",
     keyTakeaways: [
-      "Treat infrastructure as versioned code (Terraform/OpenTofu) to end configuration drift.",
-      "Build least-privilege IAM and private networking directly into the foundation.",
+      "Treat infrastructure as reproducible configuration to end manual server drift.",
+      "Build least-privilege access and private networking directly into the foundation.",
       "Pair every uptime target with tested backup restoration drills.",
       "Track cloud spend by workload from day one using tags and budget alerts.",
     ],
@@ -163,35 +163,35 @@ export const insights: InsightArticle[] = [
       {
         heading: "Moving beyond manual servers without overshooting complexity",
         paragraphs: [
-          "Organizations often swing from one extreme to the other: outgrowing a single manually managed server and jumping straight into sprawling multi-cluster Kubernetes before their team needs it. Thoughtful cloud modernization matches operational complexity to actual product demands.",
-          "Managed container platforms, edge-cached frontends, and automated Infrastructure as Code deliver dramatic gains in reliability and deployment speed while remaining straightforward for lean engineering teams to operate.",
+          "Organizations often outgrow a single manually managed server and jump straight into unnecessary orchestration complexity before their team needs it. Thoughtful cloud modernization matches operational complexity to actual product demands.",
+          "Managed platforms, edge-cached frontends, and clean CI/CD pipelines deliver major gains in reliability and speed while remaining straightforward to operate.",
         ],
       },
       {
         heading: "Three pillars of a durable cloud foundation",
         paragraphs: [
-          "Every production migration we design rests on three tightly linked disciplines: predictable availability, default-deny security, and transparent unit economics.",
+          "Every production deployment we design rests on predictable availability, default-deny security, and transparent unit economics.",
         ],
         bullets: [
-          "Availability: multi-AZ redundancy, automated health checks, and rehearsed rollback procedures.",
-          "Security: private subnets for databases, automated secret rotation, and CI/CD dependency scanning.",
-          "Cost Control: right-sized compute tiers, lifecycle storage rules, autoscaling caps, and spend anomaly alerts.",
+          "Availability: redundancy, automated health checks, and rehearsed rollback procedures.",
+          "Security: isolated databases, secret rotation, and dependency scanning.",
+          "Cost Control: right-sized compute tiers, caching, and spend anomaly alerts.",
         ],
       },
       {
         heading: "Why observability defines recovery speed",
         paragraphs: [
-          "Incidents are inevitable; prolonged blind outages are not. Unified metrics, structured logs, and distributed traces paired with concise runbooks enable engineers to isolate root causes calmly and restore service before disruptions cascade across customers.",
+          "Incidents happen; prolonged blind outages do not have to. Unified metrics, structured logs, and concise runbooks help engineers isolate root causes quickly and restore service calmly.",
         ],
       },
     ],
     metaTitle: "Enterprise Cloud Modernization Playbook",
     metaDescription:
-      "How to modernize legacy infrastructure with Infrastructure as Code, zero-trust cloud security, high availability, and FinOps cost discipline.",
+      "How to modernize legacy infrastructure with reproducible deployment, zero-trust cloud security, high availability, and cost discipline.",
     keywords: [
       "cloud modernization strategy",
-      "Infrastructure as Code Terraform",
       "zero-trust cloud security",
+      "edge cloud architecture",
       "FinOps cloud cost control",
     ],
   },
@@ -201,15 +201,15 @@ export const insights: InsightArticle[] = [
     title:
       "Database Architecture Patterns for High-Throughput, Reliable Systems",
     excerpt:
-      "Why disciplined indexing, safe migrations, connection pooling, and proven backup drills keep transactional databases fast and trustworthy as you scale.",
+      "Why disciplined indexing, Row Level Security, safe migrations, and proven backup drills keep transactional databases fast and trustworthy as you scale.",
     publishedAt: "2026-08-22",
     readingTime: "5 min read",
     relatedServiceSlug: "database-solutions",
-    image: "/images/case-fintech.jpg",
+    image: "/images/rupal-fintech.jpg",
     imageAlt:
-      "Matte-black laptop displaying high-integrity enterprise database and financial analytics views",
+      "Rupal monochrome financial social network interface highlighting data integrity",
     keyTakeaways: [
-      "Relational rigor with PostgreSQL handles the vast majority of enterprise workloads cleanly.",
+      "PostgreSQL with Row Level Security handles demanding transactional workloads cleanly.",
       "Design indexes around real query access patterns and review execution plans regularly.",
       "Use expand-and-contract migrations to evolve live schemas with zero downtime.",
       "An untested backup is an assumption—schedule recurring restoration drills.",
@@ -218,35 +218,35 @@ export const insights: InsightArticle[] = [
       {
         heading: "Your database is the slowest layer to fix retroactively",
         paragraphs: [
-          "Application code can be refactored cleanly over a weekend. A poorly modeled production database holding years of customer and financial history demands careful surgery. Investing early in accurate constraints, clear foreign keys, normalized core entities, and explicit timezone handling pays dividends for the entire life of the platform.",
+          "Application code can be refactored cleanly over a weekend. A poorly modeled production database holding years of customer and financial history demands careful surgery. Investing early in accurate constraints, clear foreign keys, normalized core entities, and strict security policies pays dividends for the entire life of the platform.",
         ],
       },
       {
         heading: "Keeping latency predictable as tables expand",
         paragraphs: [
-          "Queries that feel instantaneous on ten thousand rows frequently collapse at ten million rows. Proactive query observability catches sequential scans, missing composite indexes, N+1 ORM loops, and lock contention well before customers feel slowdowns.",
+          "Queries that feel instantaneous on ten thousand rows frequently collapse at ten million rows. Proactive query observability catches sequential scans, missing composite indexes, N+1 loops, and lock contention well before customers feel slowdowns.",
         ],
         bullets: [
-          "Enforce connection pooling (such as PgBouncer) ahead of bursty serverless or containerized workloads.",
-          "Separate heavy analytical reporting onto read replicas or dedicated warehouses.",
-          "Archive or partition append-only event and audit tables by time range.",
+          "Enforce connection pooling ahead of bursty serverless or containerized workloads.",
+          "Separate heavy analytical reporting onto read replicas or dedicated stores.",
+          "Partition append-only event and audit tables by time range when volume grows.",
         ],
       },
       {
         heading: "Zero-downtime schema evolution and disaster recovery",
         paragraphs: [
-          "Using the expand-and-contract migration pattern—adding nullable structures first, backfilling asynchronously, switching application reads/writes, and removing deprecated columns only after verification—lets teams evolve live databases calmly during business hours.",
-          "Finally, pair automated encrypted point-in-time recovery (PITR) with periodic restore tests into isolated staging environments so both RPO and RTO are measured facts rather than policy hopes.",
+          "Using the expand-and-contract migration pattern—adding nullable structures first, backfilling safely, switching reads/writes, and removing deprecated columns after verification—lets teams evolve live databases calmly.",
+          "Pair automated encrypted point-in-time recovery (PITR) with periodic restore tests into isolated environments so recovery speed is a measured fact.",
         ],
       },
     ],
     metaTitle: "Database Architecture Patterns for High-Throughput Systems",
     metaDescription:
-      "Proven PostgreSQL and relational database patterns covering indexing, connection pooling, zero-downtime migrations, and tested disaster recovery.",
+      "Proven PostgreSQL and relational database patterns covering indexing, Row Level Security, zero-downtime migrations, and disaster recovery.",
     keywords: [
       "database architecture patterns",
       "PostgreSQL performance tuning",
-      "zero-downtime database migrations",
+      "Row Level Security best practices",
       "database disaster recovery",
     ],
   },

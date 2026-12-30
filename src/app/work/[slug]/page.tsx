@@ -8,14 +8,16 @@ import {
   ArrowRight,
   CheckCircle2,
   ExternalLink,
-  Github,
+  Lock,
+  Mail,
 } from "lucide-react";
 import { curatedProjects } from "@/data/projects";
 import { getCompletedProjectBySlug, getCompletedProjects } from "@/lib/github";
 import { getRelatedServices } from "@/data/services";
 import { buildMetadata } from "@/lib/seo";
-import { siteConfig } from "@/lib/site-config";
+import { getMailtoUrl, getWhatsAppUrl, siteConfig } from "@/lib/site-config";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -47,7 +49,12 @@ export async function generateMetadata({
     title: `${project.title} — ${project.clientCategory}`,
     description: project.summary,
     path: `/work/${project.slug}`,
-    keywords: [project.industry, project.title, project.language, ...project.techStack],
+    keywords: [
+      project.industry,
+      project.title,
+      project.language,
+      ...project.techStack,
+    ],
   });
 }
 
@@ -71,7 +78,7 @@ export default async function WorkDetailPage({ params }: WorkDetailProps) {
       {
         "@type": "ListItem",
         position: 2,
-        name: "Work",
+        name: "Projects",
         item: `${siteConfig.url}/work`,
       },
       {
@@ -92,20 +99,23 @@ export default async function WorkDetailPage({ params }: WorkDetailProps) {
           <Breadcrumbs
             items={[
               { label: "Home", href: "/" },
-              { label: "Work", href: "/work" },
+              { label: "Projects", href: "/work" },
               { label: project.title },
             ]}
           />
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="rounded-md bg-deep-black px-3 py-1 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-white">
-              {project.language}
+            <span className="inline-flex items-center gap-1.5 rounded-md bg-deep-black px-3 py-1 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-white">
+              {project.visibility === "Private" && (
+                <Lock className="h-3 w-3 text-[#ff4760]" aria-hidden="true" />
+              )}
+              {project.visibility}
             </span>
             <span className="rounded-md bg-crimson px-3 py-1 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-white shadow-rupal-crimson">
               {project.statusLabel}
             </span>
             <span className="font-mono text-xs text-muted">
-              · Updated {project.updatedAt}
+              · {project.language}
             </span>
           </div>
 
@@ -120,25 +130,35 @@ export default async function WorkDetailPage({ params }: WorkDetailProps) {
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3">
-            {project.liveUrl && (
+            {project.liveUrl ? (
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-crimson-glow inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-crimson px-6 py-3 text-sm font-semibold text-white hover:bg-crimson-hover"
               >
-                Open Live Deployment
+                Visit Live Site
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              </a>
+            ) : (
+              <a
+                href={getWhatsAppUrl(
+                  `Hello Rupal Technologies Limited, I would like to request a live demo of ${project.title}.`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-crimson-glow inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-crimson px-6 py-3 text-sm font-semibold text-white hover:bg-crimson-hover"
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                Request Live Demo
               </a>
             )}
             <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={getMailtoUrl(`Collaboration Inquiry: ${project.title}`)}
               className="inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-card px-6 py-3 text-sm font-semibold text-ink shadow-rupal-sm transition-all hover:bg-ink hover:text-canvas"
             >
-              <Github className="h-4 w-4" aria-hidden="true" />
-              View on GitHub
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              Collaborate on This
             </a>
           </div>
 
@@ -161,10 +181,7 @@ export default async function WorkDetailPage({ params }: WorkDetailProps) {
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="grid gap-8 md:grid-cols-3">
             {project.outcomes.map((outcome) => (
-              <div
-                key={outcome.label}
-                className="rupal-dark-card p-6"
-              >
+              <div key={outcome.label} className="rupal-dark-card p-6">
                 <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#ff4760]">
                   {outcome.label}
                 </p>
@@ -247,7 +264,7 @@ export default async function WorkDetailPage({ params }: WorkDetailProps) {
 
               <div className="rounded-2xl bg-card p-6 shadow-rupal-sm">
                 <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-                  Tech Stack
+                  Core Stack
                 </h3>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {project.techStack.map((tech) => (
@@ -263,19 +280,23 @@ export default async function WorkDetailPage({ params }: WorkDetailProps) {
 
               <div className="dark-surface rounded-2xl bg-deep-black p-6 text-white shadow-rupal-md">
                 <p className="font-display text-lg font-bold">
-                  Build something similar with Rupal.
+                  Interested in {project.title}?
                 </p>
                 <p className="mt-2 text-sm text-muted-dark">
-                  Talk to our team about customizing this architecture for your
-                  business or launching a new product.
+                  Connect directly for partnerships, licensing, private demos,
+                  or custom builds inspired by this platform.
                 </p>
-                <Link
-                  href={`/contact?service=${project.services[0]}`}
+                <a
+                  href={getWhatsAppUrl(
+                    `Hello Rupal Technologies Limited, I am interested in ${project.title}.`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="btn-crimson-glow mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-crimson px-5 py-2.5 text-sm font-semibold text-white hover:bg-crimson-hover"
                 >
-                  Start a Discussion
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                  <WhatsAppIcon className="h-4 w-4" />
+                  Chat on WhatsApp
+                </a>
               </div>
             </aside>
           </div>
@@ -289,14 +310,17 @@ export default async function WorkDetailPage({ params }: WorkDetailProps) {
             className="inline-flex items-center gap-2 text-sm font-semibold text-ink hover:text-crimson-text"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            All Completed Projects
+            All Projects
           </Link>
           <Link
             href={`/work/${nextProject.slug}`}
             className="inline-flex items-center gap-2 text-sm font-semibold text-ink hover:text-crimson-text"
           >
             Next: {nextProject.title}
-            <ArrowRight className="h-4 w-4 text-crimson-text" aria-hidden="true" />
+            <ArrowRight
+              className="h-4 w-4 text-crimson-text"
+              aria-hidden="true"
+            />
           </Link>
         </div>
       </section>

@@ -11,12 +11,12 @@ import {
   Cpu,
   Database,
   ExternalLink,
-  Github,
   Handshake,
   HeartPulse,
   Landmark,
   Layers,
   Lightbulb,
+  Lock,
   Palette,
   ShieldCheck,
   ShoppingBag,
@@ -24,7 +24,7 @@ import {
   Truck,
 } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
-import { siteConfig } from "@/lib/site-config";
+import { getWhatsAppUrl, siteConfig } from "@/lib/site-config";
 import { getCompletedProjects } from "@/lib/github";
 import { services, type ServiceItem } from "@/data/services";
 import { insights } from "@/data/insights";
@@ -39,8 +39,9 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { Reveal } from "@/components/ui/Reveal";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import {
-  LazyReviewsShowcase,
+  LazyCollaborationHub,
   LazyTeamCarousel,
 } from "@/components/sections/HomeLazyIslands";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -50,14 +51,15 @@ export const revalidate = 3600;
 export const metadata = buildMetadata({
   title: "Rupal Technologies Limited — Building Tomorrow. Today.",
   description:
-    "Innovative software engineering, AI & automation, cloud solutions, UI/UX product design, tech consulting, and database architecture from Lagos, Nigeria for global organizations.",
+    "Innovative software engineering, AI & automation, cloud solutions, UI/UX product design, tech consulting, and database architecture from Lagos, Nigeria for global collaborations.",
   path: "/",
   keywords: [
     "software engineering company Lagos",
     "digital transformation Nigeria",
-    "enterprise web and mobile apps",
-    "AI automation consulting",
-    "cloud infrastructure Nigeria",
+    "Rupal fintech social network",
+    "Rupal AI platform",
+    "Rupal Scholar",
+    "RupalShield",
   ],
 });
 
@@ -88,7 +90,8 @@ const industryIconMap = {
 
 export default async function HomePage() {
   const projects = await getCompletedProjects();
-  const featuredProjects = projects.slice(0, 4);
+  const featuredProjects = projects.slice(0, 6);
+  const liveSitesCount = projects.filter((p) => Boolean(p.liveUrl)).length;
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -107,7 +110,7 @@ export default async function HomePage() {
     <>
       <JsonLd data={faqSchema} />
 
-      {/* 1. Executive Light/Dark Adaptive Hero (pill badge removed, shadow-elevated) */}
+      {/* 1. Executive Light/Dark Adaptive Hero */}
       <section className="relative overflow-hidden bg-canvas">
         <div
           className="arch-grid pointer-events-none absolute inset-0"
@@ -134,24 +137,29 @@ export default async function HomePage() {
 
               <p className="animate-hero-rise-delay-1 mt-7 max-w-xl text-lg leading-relaxed text-muted sm:text-[1.1875rem]">
                 Innovative software solutions, powering businesses and
-                communities. Rupal Technologies Limited architects secure web
-                platforms, practical AI automation, cloud infrastructure, and
-                refined digital products built to last.
+                communities. Rupal Technologies Limited builds flagship FinTech,
+                AI orchestration, academic SaaS, security, and cloud platforms
+                ready for collaboration and global scale.
               </p>
 
               <div className="animate-hero-rise-delay-2 mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center">
-                <Link
-                  href="/contact"
+                <a
+                  href={getWhatsAppUrl(
+                    "Hello Rupal Technologies Limited, I would like to discuss a project or collaboration."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="btn-crimson-glow inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-crimson px-7 py-3.5 text-sm font-semibold text-white hover:bg-crimson-hover"
                 >
-                  Partner With Us
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                  <WhatsAppIcon className="h-4 w-4" />
+                  Collaborate on WhatsApp
+                </a>
                 <Link
                   href="/work"
                   className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-card px-7 py-3.5 text-sm font-semibold text-ink shadow-rupal-sm transition-all hover:-translate-y-0.5 hover:text-crimson-text hover:shadow-rupal-md"
                 >
-                  Explore Live Projects
+                  Explore {projects.length} Projects
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
 
@@ -166,18 +174,18 @@ export default async function HomePage() {
                 </div>
                 <div>
                   <dt className="font-mono text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-muted">
-                    Shipped Repos
+                    Products Built
                   </dt>
                   <dd className="mt-1 font-display text-xl font-bold text-ink">
-                    {projects.length} Live
+                    {projects.length} Total
                   </dd>
                 </div>
                 <div>
                   <dt className="font-mono text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-muted">
-                    IP Ownership
+                    Live Sites
                   </dt>
                   <dd className="mt-1 font-display text-xl font-bold text-crimson-text">
-                    100% Client
+                    {liveSitesCount} Online
                   </dd>
                 </div>
               </dl>
@@ -192,8 +200,8 @@ export default async function HomePage() {
                 <div className="relative overflow-hidden rounded-2xl bg-deep-black shadow-rupal-lg">
                   <div className="relative aspect-[16/10] w-full">
                     <Image
-                      src="/images/hero-workspace.jpg"
-                      alt="Minimalist executive workspace featuring a sleek matte-black laptop running an enterprise software analytics platform"
+                      src="/images/rupal-hero.jpg"
+                      alt="Rupal Technologies Limited executive workspace featuring matte-black laptop displaying a monochrome and crimson enterprise platform dashboard"
                       fill
                       priority
                       fetchPriority="high"
@@ -264,7 +272,10 @@ export default async function HomePage() {
                 className="inline-flex shrink-0 items-center gap-2 font-display text-sm font-bold text-ink transition-colors hover:text-crimson-text"
               >
                 Explore all 6 services
-                <ArrowRight className="h-4 w-4 text-crimson-text" aria-hidden="true" />
+                <ArrowRight
+                  className="h-4 w-4 text-crimson-text"
+                  aria-hidden="true"
+                />
               </Link>
             </div>
           </Reveal>
@@ -312,43 +323,35 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 4. Completed GitHub Projects (Deep Black Showcase Band) */}
+      {/* 4. Private + Public Implemented Projects (Live Site Links Only) */}
       <section className="dark-surface lazy-defer bg-deep-black py-20 text-white lg:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
               <SectionHeader
-                eyebrow="Shipped On GitHub"
+                eyebrow="Implemented Platforms"
                 index="02"
-                title="Completed"
+                title="Live & Private"
                 highlight="Projects."
-                description="Real applications and engineering repositories shipped publicly via github.com/yisaudavidoreoluwa—synced automatically with live demos and source code."
+                description={`Explore ${projects.length} real private and public systems engineered by Rupal Technologies Limited—direct live links only, keeping proprietary source code protected.`}
                 dark
               />
-              <div className="flex flex-wrap items-center gap-4">
-                <a
-                  href={siteConfig.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rupal-dark-card inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-crimson"
-                >
-                  <Github className="h-4 w-4" aria-hidden="true" />
-                  @{siteConfig.githubUsername}
-                </a>
-                <Link
-                  href="/work"
-                  className="inline-flex shrink-0 items-center gap-2 font-display text-sm font-bold text-white transition-colors hover:text-[#ff4760]"
-                >
-                  View all projects
-                  <ArrowRight className="h-4 w-4 text-[#ff4760]" aria-hidden="true" />
-                </Link>
-              </div>
+              <Link
+                href="/work"
+                className="inline-flex shrink-0 items-center gap-2 font-display text-sm font-bold text-white transition-colors hover:text-[#ff4760]"
+              >
+                View all {projects.length} projects
+                <ArrowRight
+                  className="h-4 w-4 text-[#ff4760]"
+                  aria-hidden="true"
+                />
+              </Link>
             </div>
           </Reveal>
 
-          <div className="mt-14 grid gap-8 md:grid-cols-2">
+          <div className="mt-14 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
             {featuredProjects.map((project, idx) => (
-              <Reveal key={project.slug} delay={idx * 70}>
+              <Reveal key={project.slug} delay={idx * 60}>
                 <article className="rupal-dark-card image-zoom-hover group flex h-full flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1">
                   <Link
                     href={`/work/${project.slug}`}
@@ -359,26 +362,32 @@ export default async function HomePage() {
                       alt={project.imageAlt}
                       fill
                       loading="lazy"
-                      sizes="(max-width: 768px) 100vw, 50vw"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="object-cover"
                     />
-                    <div className="absolute left-4 top-4 flex flex-wrap items-center gap-2">
-                      <span className="rounded-md bg-deep-black/90 px-2.5 py-1 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-white backdrop-blur-xs">
-                        {project.language}
+                    <div className="absolute left-3.5 top-3.5 flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1 rounded-md bg-deep-black/90 px-2.5 py-1 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-white">
+                        {project.visibility === "Private" && (
+                          <Lock
+                            className="h-3 w-3 text-[#ff4760]"
+                            aria-hidden="true"
+                          />
+                        )}
+                        {project.visibility}
                       </span>
-                      <span className="rounded-md bg-crimson px-2.5 py-1 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-white shadow-rupal-crimson">
-                        {project.statusLabel}
+                      <span className="rounded-md bg-crimson px-2.5 py-1 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-white shadow-rupal-crimson">
+                        {project.industry}
                       </span>
                     </div>
                   </Link>
 
-                  <div className="flex flex-1 flex-col p-7">
-                    <div className="flex items-start justify-between gap-4">
-                      <div>
-                        <p className="font-mono text-xs text-muted-dark">
-                          {project.index} · {project.clientCategory}
+                  <div className="flex flex-1 flex-col p-6">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="font-mono text-[0.68rem] text-muted-dark">
+                          {project.index} · {project.language}
                         </p>
-                        <h3 className="mt-2 font-display text-2xl font-bold tracking-[-0.02em] text-white transition-colors group-hover:text-[#ff4760]">
+                        <h3 className="mt-1.5 font-display text-xl font-bold tracking-[-0.02em] text-white transition-colors group-hover:text-[#ff4760]">
                           <Link href={`/work/${project.slug}`}>
                             {project.title}
                           </Link>
@@ -387,37 +396,43 @@ export default async function HomePage() {
                       <Link
                         href={`/work/${project.slug}`}
                         aria-label={`Inspect ${project.title}`}
-                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-deep-black text-white/80 transition-colors hover:bg-crimson hover:text-white"
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-deep-black text-white/80 transition-colors hover:bg-crimson hover:text-white"
                       >
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </Link>
                     </div>
 
-                    <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-dark sm:text-base">
+                    <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted-dark">
                       {project.summary}
                     </p>
 
-                    <div className="mt-6 flex flex-wrap items-center gap-3 pt-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
-                      {project.liveUrl && (
+                    <div className="mt-5 pt-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                      {project.liveUrl ? (
                         <a
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="btn-crimson-glow inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-crimson px-4 py-2 text-xs font-semibold text-white hover:bg-crimson-hover"
+                          className="btn-crimson-glow inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg bg-crimson px-4 py-2 text-xs font-semibold text-white hover:bg-crimson-hover"
                         >
-                          Live Preview
-                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                          Visit Live Site
+                          <ExternalLink
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
+                        </a>
+                      ) : (
+                        <a
+                          href={getWhatsAppUrl(
+                            `Hello Rupal Technologies Limited, I would like to request a live demo of ${project.title}.`
+                          )}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg bg-white/10 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-crimson"
+                        >
+                          <WhatsAppIcon className="h-3.5 w-3.5" />
+                          Request Live Demo
                         </a>
                       )}
-                      <a
-                        href={project.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-white/10 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-white hover:text-[#0B0B0B]"
-                      >
-                        <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                        Source Code
-                      </a>
                     </div>
                   </div>
                 </article>
@@ -427,7 +442,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 5. Why Choose Rupal? (Architectural Split) */}
+      {/* 5. Why Choose Rupal? */}
       <section className="lazy-defer bg-subtle py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
@@ -477,8 +492,8 @@ export default async function HomePage() {
               <div className="relative overflow-hidden rounded-2xl bg-deep-black shadow-rupal-lg">
                 <div className="relative aspect-[16/10] w-full">
                   <Image
-                    src="/images/hq-architecture.jpg"
-                    alt="Contemporary dark-glass and brushed-steel corporate headquarters facade in Lagos at twilight"
+                    src="/images/rupal-hq.jpg"
+                    alt="Rupal Technologies Limited contemporary black-glass and white architectural headquarters at twilight with crimson entrance lighting"
                     fill
                     loading="lazy"
                     sizes="(max-width: 1024px) 100vw, 50vw"
@@ -504,14 +519,14 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 6. Auto-Sliding Team Carousel (Lazy-Loaded Code-Split Island) */}
+      {/* 6. Auto-Sliding Leadership & Divisions Carousel */}
       <LazyTeamCarousel />
 
-      {/* 7. Verified Client Reviews (Lazy-Loaded Code-Split Island) */}
-      <LazyReviewsShowcase />
+      {/* 7. Direct Collaboration Hub (WhatsApp / Mobile / Email) */}
+      <LazyCollaborationHub />
 
       {/* 8. 4-Stage Delivery Methodology */}
-      <section className="lazy-defer bg-canvas py-20 lg:py-28">
+      <section className="lazy-defer bg-canvas py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeader
@@ -519,7 +534,7 @@ export default async function HomePage() {
               index="04"
               title="A Disciplined"
               highlight="4-Stage Process."
-              description="Predictable engineering outcomes come from clear architecture, transparent sprints, and documented handover at every stage."
+              description="Predictable engineering outcomes come from clear architecture, transparent milestones, and live preview builds."
             />
           </Reveal>
 
@@ -566,7 +581,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 9. Industries We Serve */}
+      {/* 9. Industries */}
       <section className="lazy-defer bg-subtle py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <Reveal>
@@ -575,7 +590,6 @@ export default async function HomePage() {
               index="05"
               title="Industries We"
               highlight="Power."
-              description="Domain-aware software engineering built for operational reliability across high-growth African and global sectors."
             />
           </Reveal>
 
@@ -603,8 +617,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 10. Latest Engineering Insights */}
-      <section className="lazy-defer bg-canvas py-20 lg:py-28">
+      {/* 10. Insights */}
+      <section className="lazy-defer bg-canvas py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -613,14 +627,16 @@ export default async function HomePage() {
                 index="06"
                 title="Latest"
                 highlight="Insights."
-                description="Practical essays on software resilience, AI automation, cloud modernization, and database reliability."
               />
               <Link
                 href="/insights"
                 className="inline-flex shrink-0 items-center gap-2 font-display text-sm font-bold text-ink transition-colors hover:text-crimson-text"
               >
                 Read all articles
-                <ArrowRight className="h-4 w-4 text-crimson-text" aria-hidden="true" />
+                <ArrowRight
+                  className="h-4 w-4 text-crimson-text"
+                  aria-hidden="true"
+                />
               </Link>
             </div>
           </Reveal>
@@ -682,7 +698,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 12. Closing Executive CTA */}
       <CtaBanner />
     </>
   );

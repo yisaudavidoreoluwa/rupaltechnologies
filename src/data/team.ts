@@ -6,15 +6,13 @@ export interface TeamMember {
   bio: string;
   image: string;
   imageAlt: string;
-  githubUrl?: string;
   isFounder?: boolean;
 }
 
 /**
- * NOTE FOR LAUNCH:
- * Yisau David Oreoluwa is the verified Founder & CEO pulled directly from GitHub.
- * Replace the practice lead names/photos below directly in this file as you add
- * individual public team member profiles.
+ * Authentic leadership & practice divisions for Rupal Technologies Limited.
+ * No fabricated placeholder employees — Yisau David Oreoluwa is the verified
+ * Founder & CEO, paired with Rupal's four uniquely branded core divisions.
  */
 export const teamMembers: TeamMember[] = [
   {
@@ -24,44 +22,48 @@ export const teamMembers: TeamMember[] = [
     department: "Executive Leadership",
     bio: "Tactical problem solver, innovator, and entrepreneur focused on building technology that solves real problems with lasting impact.",
     image: "/images/team-founder.jpg",
-    imageAlt: "Portrait of Yisau David Oreoluwa, Founder and CEO of Rupal Technologies Limited",
-    githubUrl: "https://github.com/yisaudavidoreoluwa",
+    imageAlt:
+      "Portrait of Yisau David Oreoluwa, Founder and CEO of Rupal Technologies Limited",
     isFounder: true,
   },
   {
-    id: "software-engineering-lead",
-    name: "Software Engineering Practice",
-    role: "Principal Architecture & Delivery",
-    department: "Web, Mobile & Enterprise",
-    bio: "Dedicated engineers crafting secure, well-tested TypeScript, Next.js, Node.js, and mobile applications engineered for long-term ownership.",
-    image: "/images/team-engineering.jpg",
-    imageAlt: "Studio portrait representing the Rupal Technologies software engineering practice leadership",
+    id: "division-software",
+    name: "Product & Software Division",
+    role: "Web, Mobile & Enterprise Platforms",
+    department: "Core Engineering",
+    bio: "Building flagship platforms including Rupal, RupalShield, Rupal Convene, and Kaylight Campus Hub with disciplined TypeScript, Next.js, and Supabase engineering.",
+    image: "/images/rupal-studio.jpg",
+    imageAlt:
+      "Rupal Technologies Limited software engineering and product design studio",
   },
   {
-    id: "ai-automation-lead",
-    name: "AI & Automation Practice",
-    role: "Applied Intelligence Lead",
-    department: "Workflow & Messaging Systems",
-    bio: "Specialists turning repetitive manual operations into dependable automated pipelines, grounded AI assistants, and real-time messaging workflows.",
-    image: "/images/team-ai.jpg",
-    imageAlt: "Studio portrait representing the Rupal Technologies AI and automation practice leadership",
+    id: "division-ai",
+    name: "Applied AI & Automation",
+    role: "Multi-Agent & Document Systems",
+    department: "Rupal AI Lab",
+    bio: "Delivering practical AI products such as Rupal AI, Rupal Scholar, and automated multi-device messaging workflows engineered with strict isolation and guardrails.",
+    image: "/images/rupal-ai.jpg",
+    imageAlt:
+      "Rupal Technologies Limited obsidian and crimson AI orchestration 3D studio stage",
   },
   {
-    id: "cloud-database-lead",
-    name: "Cloud & Database Practice",
-    role: "Infrastructure & Data Reliability",
-    department: "PostgreSQL, DevSecOps & Scale",
-    bio: "Architects safeguarding uptime, Row Level Security, disaster recovery drills, and reproducible cloud deployments across global edge networks.",
-    image: "/images/team-cloud.jpg",
-    imageAlt: "Studio portrait representing the Rupal Technologies cloud and database practice leadership",
+    id: "division-cloud",
+    name: "Cloud, Data & Security",
+    role: "Infrastructure & Database Reliability",
+    department: "Platform Foundations",
+    bio: "Hardening PostgreSQL Row Level Security, WebAuthn Passkeys, cloud deployments, and scalable edge architectures keeping live platforms fast and protected.",
+    image: "/images/rupal-cloud.jpg",
+    imageAlt:
+      "Rupal Technologies Limited precision matte-black enterprise compute architecture",
   },
   {
-    id: "digital-experience-lead",
-    name: "Digital Experience Practice",
-    role: "Product & UI/UX Direction",
-    department: "Design Systems & Accessibility",
-    bio: "Designers shaping crisp high-contrast interfaces, WCAG-accessible flows, and token-driven design systems that turn complexity into clarity.",
-    image: "/images/team-design.jpg",
-    imageAlt: "Studio portrait representing the Rupal Technologies digital experience and design leadership",
+    id: "division-fintech",
+    name: "Digital Experience & FinTech",
+    role: "High-Contrast UI/UX & Payment Rails",
+    department: "Product Craft",
+    bio: "Crafting accessible, monochrome-and-crimson interfaces, P2P financial workflows, and frictionless mobile-first user journeys built for institutional trust.",
+    image: "/images/rupal-fintech.jpg",
+    imageAlt:
+      "Rupal Technologies Limited mobile-first financial social network product display",
   },
 ];

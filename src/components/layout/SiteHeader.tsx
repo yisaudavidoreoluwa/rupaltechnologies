@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { RupalLogo } from "@/components/brand/RupalLogo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { services, type ServiceItem } from "@/data/services";
 import { siteConfig } from "@/lib/site-config";
 
@@ -32,7 +33,7 @@ const iconMap: Record<ServiceItem["iconName"], React.ElementType> = {
 };
 
 const navLinks = [
-  { href: "/work", label: "Work" },
+  { href: "/work", label: "Projects" },
   { href: "/about", label: "About" },
   { href: "/insights", label: "Insights" },
   { href: "/careers", label: "Careers" },
@@ -330,11 +331,23 @@ export function SiteHeader() {
                       </Link>
                     </li>
                   ))}
+                  <li>
+                    <Link
+                      href="/contact"
+                      className={`block rounded-lg px-3 py-2.5 text-base font-semibold ${
+                        isActive("/contact")
+                          ? "bg-subtle text-crimson-text shadow-rupal-xs"
+                          : "text-ink hover:bg-subtle"
+                      }`}
+                    >
+                      Contact
+                    </Link>
+                  </li>
                 </ul>
               </div>
             </nav>
 
-            <div className="space-y-4 bg-subtle p-5 shadow-[inset_0_1px_0_var(--divider-subtle)]">
+            <div className="space-y-3 bg-subtle p-5 shadow-[inset_0_1px_0_var(--divider-subtle)]">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">
                   Appearance
@@ -342,13 +355,15 @@ export function SiteHeader() {
                 <ThemeToggle compact />
               </div>
 
-              <Link
-                href="/contact"
+              <a
+                href={siteConfig.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="btn-crimson-glow flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-crimson px-5 py-3 text-sm font-semibold text-white hover:bg-crimson-hover"
               >
-                Partner With Us
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+                <WhatsAppIcon className="h-4 w-4" />
+                Chat on WhatsApp
+              </a>
 
               <div className="grid grid-cols-1 gap-2 text-xs text-muted">
                 <a

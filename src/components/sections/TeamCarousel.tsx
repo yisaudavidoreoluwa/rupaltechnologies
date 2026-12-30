@@ -2,26 +2,14 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import {
-  ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
-  Github,
-  Pause,
-  Play,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { getWhatsAppUrl } from "@/lib/site-config";
 import { teamMembers } from "@/data/team";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
 const AUTO_SLIDE_MS = 4500;
 
-/**
- * Accessible auto-sliding Team Carousel following Modern Web Guidance:
- * - Native horizontal scroll-snap track with `overscroll-behavior-x: contain`.
- * - Auto-advances every 4.5s, pauses on hover, focus, or reduced-motion.
- * - Explicit Pause/Play button (WCAG 2.2.2), Previous/Next shadow buttons,
- *   slide indicators using width + fill (never color alone), and live status.
- */
 export function TeamCarousel() {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -66,7 +54,6 @@ export function TeamCarousel() {
     [prefersReduced]
   );
 
-  // Sync active index when user scrolls/swipes natively
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
@@ -80,7 +67,9 @@ export function TeamCarousel() {
         let closest = 0;
         let minDiff = Infinity;
         children.forEach((child, idx) => {
-          const diff = Math.abs(child.offsetLeft - track.offsetLeft - scrollLeft);
+          const diff = Math.abs(
+            child.offsetLeft - track.offsetLeft - scrollLeft
+          );
           if (diff < minDiff) {
             minDiff = diff;
             closest = idx;
@@ -104,14 +93,20 @@ export function TeamCarousel() {
     };
   }, []);
 
-  // Auto-slide interval
   useEffect(() => {
     if (isPaused || isHovering || isFocused || prefersReduced) return;
     const id = window.setInterval(() => {
       scrollToSlide(activeIndex + 1, false);
     }, AUTO_SLIDE_MS);
     return () => window.clearInterval(id);
-  }, [activeIndex, isPaused, isHovering, isFocused, prefersReduced, scrollToSlide]);
+  }, [
+    activeIndex,
+    isPaused,
+    isHovering,
+    isFocused,
+    prefersReduced,
+    scrollToSlide,
+  ]);
 
   const handleManualNav = (index: number) => {
     userInteractedRef.current = true;
@@ -121,7 +116,7 @@ export function TeamCarousel() {
   return (
     <section
       aria-roledescription="carousel"
-      aria-label="The team behind Rupal Technologies Limited"
+      aria-label="Leadership and divisions behind Rupal Technologies Limited"
       className="bg-canvas py-20 lg:py-28"
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
@@ -135,28 +130,33 @@ export function TeamCarousel() {
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeader
-            eyebrow="Leadership & Practices"
-            title="The Team Behind"
-            highlight="Rupal."
-            description="Led by Founder & CEO Yisau David Oreoluwa alongside multidisciplinary engineering, AI, cloud, and product design leads dedicated to lasting craft."
+            eyebrow="Leadership & Divisions"
+            title="Behind"
+            highlight="Rupal Technologies."
+            description="Founded and led by Yisau David Oreoluwa alongside dedicated product, AI, cloud, and digital experience divisions engineered for real impact."
           />
 
-          {/* Controls */}
           <div className="flex items-center gap-3 self-start lg:self-end">
             <button
               type="button"
               onClick={() => setIsPaused((prev) => !prev)}
               aria-label={isPaused ? "Resume auto-slide" : "Pause auto-slide"}
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-card px-4 text-xs font-semibold uppercase tracking-[0.1em] text-ink shadow-rupal-xs transition-all hover:text-crimson-text hover:shadow-rupal-sm"
+              className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full bg-card px-4 text-xs font-semibold uppercase tracking-[0.1em] text-ink shadow-rupal-xs transition-all hover:text-crimson-text hover:shadow-rupal-sm"
             >
               {isPaused ? (
                 <>
-                  <Play className="h-3.5 w-3.5 text-crimson-text" aria-hidden="true" />
+                  <Play
+                    className="h-3.5 w-3.5 text-crimson-text"
+                    aria-hidden="true"
+                  />
                   Play
                 </>
               ) : (
                 <>
-                  <Pause className="h-3.5 w-3.5 text-crimson-text" aria-hidden="true" />
+                  <Pause
+                    className="h-3.5 w-3.5 text-crimson-text"
+                    aria-hidden="true"
+                  />
                   Pause
                 </>
               )}
@@ -165,8 +165,8 @@ export function TeamCarousel() {
             <button
               type="button"
               onClick={() => handleManualNav(activeIndex - 1)}
-              aria-label="Previous team slide"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-card text-ink shadow-rupal-xs transition-all hover:bg-crimson hover:text-white hover:shadow-rupal-crimson"
+              aria-label="Previous slide"
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-card text-ink shadow-rupal-xs transition-all hover:bg-crimson hover:text-white hover:shadow-rupal-crimson"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -174,20 +174,19 @@ export function TeamCarousel() {
             <button
               type="button"
               onClick={() => handleManualNav(activeIndex + 1)}
-              aria-label="Next team slide"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-card text-ink shadow-rupal-xs transition-all hover:bg-crimson hover:text-white hover:shadow-rupal-crimson"
+              aria-label="Next slide"
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-card text-ink shadow-rupal-xs transition-all hover:bg-crimson hover:text-white hover:shadow-rupal-crimson"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        {/* Scroll-snap horizontal track */}
         <div
           ref={trackRef}
           tabIndex={0}
           role="group"
-          aria-label="Team slides"
+          aria-label="Leadership and division slides"
           className="carousel-track mt-12 pb-6 pt-2"
         >
           {teamMembers.map((member, idx) => {
@@ -202,25 +201,27 @@ export function TeamCarousel() {
                   isCurrent ? "shadow-rupal-hover" : ""
                 }`}
               >
-                <div className="relative aspect-[4/4.3] w-full overflow-hidden bg-deep-black">
+                <div className="relative aspect-[16/11] w-full overflow-hidden bg-deep-black">
                   <Image
                     src={member.image}
                     alt={member.imageAlt}
                     fill
                     loading="lazy"
                     sizes="(max-width: 640px) 85vw, (max-width: 1024px) 46vw, 32vw"
-                    className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                    className={`object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] ${
+                      member.isFounder ? "object-top" : "object-center"
+                    }`}
                   />
                   <div
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0b0b0b]/85 via-[#0b0b0b]/30 to-transparent"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0b0b0b]/85 via-[#0b0b0b]/25 to-transparent"
                     aria-hidden="true"
                   />
                   {member.isFounder && (
-                    <span className="absolute left-4 top-4 rounded-full bg-crimson px-3 py-1 font-mono text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-white shadow-rupal-crimson">
+                    <span className="absolute left-4 top-4 rounded-full bg-crimson px-3 py-1 font-mono text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-white shadow-rupal-crimson">
                       Founder &amp; CEO
                     </span>
                   )}
-                  <span className="absolute bottom-4 left-4 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-white/90">
+                  <span className="absolute bottom-3.5 left-4 font-mono text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-white/95">
                     {member.department}
                   </span>
                 </div>
@@ -236,17 +237,18 @@ export function TeamCarousel() {
                     {member.bio}
                   </p>
 
-                  {member.githubUrl && (
+                  {member.isFounder && (
                     <div className="mt-5 pt-2">
                       <a
-                        href={member.githubUrl}
+                        href={getWhatsAppUrl(
+                          "Hello Yisau, I would like to discuss a collaboration with Rupal Technologies Limited."
+                        )}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-subtle px-3.5 py-2 text-xs font-semibold text-ink shadow-rupal-xs transition-all hover:bg-crimson hover:text-white"
+                        className="btn-crimson-glow inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-crimson px-4 py-2 text-xs font-semibold text-white hover:bg-crimson-hover"
                       >
-                        <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                        GitHub Profile
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        <WhatsAppIcon className="h-3.5 w-3.5" />
+                        Connect on WhatsApp
                       </a>
                     </div>
                   )}
@@ -256,9 +258,8 @@ export function TeamCarousel() {
           })}
         </div>
 
-        {/* Slide marker indicators (width + fill, never color alone) */}
         <nav
-          aria-label="Choose a team member slide"
+          aria-label="Choose a slide"
           className="mt-4 flex items-center justify-center gap-2.5"
         >
           {teamMembers.map((member, idx) => {

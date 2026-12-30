@@ -11,16 +11,16 @@ const TeamCarouselDynamic = dynamic(
     ssr: false,
     loading: () => (
       <div className="mx-auto max-w-7xl px-5 py-20 sm:px-6 lg:px-8">
-        <div className="skeleton-pulse h-[440px] w-full rounded-2xl" />
+        <div className="skeleton-pulse h-[420px] w-full rounded-2xl" />
       </div>
     ),
   }
 );
 
-const ReviewsShowcaseDynamic = dynamic(
+const CollaborationHubDynamic = dynamic(
   () =>
-    import("@/components/sections/ReviewsShowcase").then(
-      (m) => m.ReviewsShowcase
+    import("@/components/sections/CollaborationHub").then(
+      (m) => m.CollaborationHub
     ),
   {
     ssr: false,
@@ -35,10 +35,10 @@ const ReviewsShowcaseDynamic = dynamic(
 export function LazyTeamCarousel() {
   return (
     <LazySection
-      minHeight="520px"
+      minHeight="480px"
       fallback={
         <div className="mx-auto max-w-7xl px-5 py-20 sm:px-6 lg:px-8">
-          <div className="skeleton-pulse h-[440px] w-full rounded-2xl" />
+          <div className="skeleton-pulse h-[420px] w-full rounded-2xl" />
         </div>
       }
     >
@@ -47,17 +47,17 @@ export function LazyTeamCarousel() {
   );
 }
 
-export function LazyReviewsShowcase() {
+export function LazyCollaborationHub() {
   return (
     <LazySection
-      minHeight="480px"
+      minHeight="460px"
       fallback={
         <div className="mx-auto max-w-7xl px-5 py-20 sm:px-6 lg:px-8">
           <div className="skeleton-pulse h-[380px] w-full rounded-2xl" />
         </div>
       }
     >
-      <ReviewsShowcaseDynamic />
+      <CollaborationHubDynamic />
     </LazySection>
   );
 }

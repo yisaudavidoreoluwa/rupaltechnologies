@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   applicationName: siteConfig.name,
   authors: [
-    { name: siteConfig.founder.name, url: siteConfig.founder.github },
+    { name: siteConfig.founder.name, url: siteConfig.url },
     { name: siteConfig.name, url: siteConfig.url },
   ],
   creator: siteConfig.name,
@@ -91,10 +91,6 @@ export const metadata: Metadata = {
     : {}),
 };
 
-/**
- * Tiny synchronous FOUC-prevention script keeping <meta name="color-scheme">
- * and document.documentElement.dataset.theme in sync before first paint.
- */
 const themeInitScript = `try{var s=localStorage.getItem("rupal-theme");var m=document.querySelector('meta[name="color-scheme"]');if(s==="dark"||s==="light"){if(m)m.setAttribute("content",s);document.documentElement.dataset.theme=s;}else if(m){m.setAttribute("content","light dark");}}catch(e){}`;
 
 export default function RootLayout({
@@ -121,7 +117,6 @@ export default function RootLayout({
       "@type": "Person",
       name: siteConfig.founder.name,
       jobTitle: siteConfig.founder.role,
-      sameAs: siteConfig.founder.github,
     },
     address: {
       "@type": "PostalAddress",
@@ -133,7 +128,7 @@ export default function RootLayout({
       "@type": "ContactPoint",
       telephone: siteConfig.phone,
       email: siteConfig.email,
-      contactType: "sales",
+      contactType: "collaborations",
       availableLanguage: ["English"],
       areaServed: "Worldwide",
     },

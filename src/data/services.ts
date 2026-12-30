@@ -49,13 +49,13 @@ export const services: ServiceItem[] = [
     heroHeadline:
       "Production-grade software engineered for reliability and growth.",
     overview: [
-      "At Rupal Technologies Limited, we design and build software systems that carry real operational weight. Whether launching a customer-facing digital product or modernizing a mission-critical enterprise platform, our engineering teams prioritize clean domain modeling, automated testing, and observable architecture from day one.",
-      "Every codebase is built to be owned, extended, and scaled with confidence—combining modern frameworks, strict TypeScript discipline, well-documented APIs, and continuous delivery pipelines aligned with your internal teams.",
+      "At Rupal Technologies Limited, we design and build software systems that carry real operational weight. Whether launching a customer-facing digital product or modernizing a mission-critical enterprise platform, our teams prioritize clean domain modeling, automated testing, and observable architecture from day one.",
+      "Every codebase is built to be owned, extended, and scaled with confidence—combining modern frameworks, strict TypeScript discipline, well-documented APIs, and continuous delivery pipelines aligned with your goals.",
     ],
     iconName: "Code2",
-    image: "/images/service-engineering.jpg",
+    image: "/images/rupal-studio.jpg",
     imageAlt:
-      "Modern software engineering studio with ultrawide monitor displaying clean system architecture and code",
+      "Rupal Technologies Limited software engineering studio with monochrome and crimson display architecture",
     capabilities: [
       {
         title: "Enterprise Web Platforms",
@@ -65,7 +65,7 @@ export const services: ServiceItem[] = [
       {
         title: "Cross-Platform & Native Mobile Apps",
         description:
-          "Intuitive iOS and Android applications engineered for offline resilience, biometric security, and responsive performance across variable network conditions.",
+          "Intuitive iOS and Android applications and PWAs engineered for offline resilience, biometric security, and responsive performance across variable network conditions.",
       },
       {
         title: "API & Systems Integration",
@@ -75,26 +75,26 @@ export const services: ServiceItem[] = [
       {
         title: "Legacy System Modernization",
         description:
-          "Incremental refactoring and strangler-fig migrations that eliminate technical debt and unlock feature velocity without halting business operations.",
+          "Incremental refactoring that eliminates technical debt and unlocks feature velocity without halting business operations.",
       },
       {
         title: "Automated QA & Release Engineering",
         description:
-          "End-to-end test suites, static analysis gates, CI/CD automation, and staged rollouts designed to prevent regressions before they reach production.",
+          "End-to-end test suites, static analysis gates, CI/CD automation, and staged rollouts preventing regressions before production.",
       },
       {
         title: "Security-First Application Design",
         description:
-          "Role-based access control, OWASP-aligned hardening, audit logging, and data encryption built directly into the application layer.",
+          "WebAuthn Passkeys, role-based access control, OWASP-aligned hardening, audit logging, and data encryption built directly into the application layer.",
       },
     ],
     deliverables: [
       "Technical architecture specification & domain model",
-      "Production web and/or mobile application source code",
-      "Documented REST/GraphQL API contracts (OpenAPI)",
-      "Automated unit, integration & end-to-end test suites",
+      "Production web and/or mobile application build",
+      "Documented REST/GraphQL API contracts",
+      "Automated testing & quality gates",
       "CI/CD deployment pipelines & environment runbooks",
-      "Post-launch handover & engineering enablement",
+      "Post-launch handover & enablement",
     ],
     techStack: [
       "TypeScript",
@@ -102,36 +102,34 @@ export const services: ServiceItem[] = [
       "React",
       "Node.js",
       "Python",
-      "Go",
-      "React Native",
-      "Flutter",
+      "Supabase",
       "PostgreSQL",
-      "GraphQL",
+      "Firebase",
+      "Tailwind CSS",
       "Docker",
-      "Playwright",
     ],
     idealFor: [
       "Growth-stage startups launching flagship digital products",
       "Financial services and regulated enterprises modernizing core portals",
-      "Logistics, retail, and healthcare operators automating field workflows",
-      "Organizations seeking a senior external engineering partner",
+      "Education, security, and retail operators automating workflows",
+      "Partners seeking a dedicated engineering collaborator",
     ],
-    relatedCaseStudySlug: "gadgetshield",
+    relatedCaseStudySlug: "rupalbeta",
     faqs: [
       {
         question: "How do you approach a new custom software build?",
         answer:
-          "We begin with a structured discovery and architecture sprint to clarify business workflows, integration boundaries, security requirements, and non-functional targets. Implementation then proceeds in transparent two-week delivery increments with working staging builds you can review continuously.",
+          "We begin with a focused discovery conversation via WhatsApp or email to clarify business goals, integration boundaries, security requirements, and milestones. Delivery proceeds in transparent increments with live preview deployments.",
       },
       {
-        question: "Do we retain full ownership of the source code and IP?",
+        question: "Do we retain full ownership of our custom project?",
         answer:
-          "Yes. Upon completion and agreed milestone settlement, your organization owns 100% of the custom source code, documentation, cloud configuration templates, and intellectual property produced during the engagement.",
+          "Yes. Under our project agreement, your organization retains full rights and ownership to the custom deliverables built specifically for your engagement.",
       },
       {
-        question: "Can Rupal work alongside our existing internal developers?",
+        question: "Can we collaborate on an existing product or private MVP?",
         answer:
-          "Yes. We frequently embed alongside in-house product managers, designers, and engineers—sharing pull requests, documentation, and sprint rituals so knowledge transfers continuously rather than creating vendor lock-in.",
+          "Yes. We collaborate on greenfield builds, co-development partnerships, product rescues, and ongoing platform evolution.",
       },
     ],
     metaTitle: "Software Engineering Services — Web, Mobile & Enterprise",
@@ -141,7 +139,6 @@ export const services: ServiceItem[] = [
       "custom software engineering Lagos",
       "enterprise web development Nigeria",
       "mobile app development company",
-      "API integration services",
       "Next.js development agency",
     ],
   },
@@ -152,96 +149,93 @@ export const services: ServiceItem[] = [
     shortTitle: "AI & Automation",
     tagline: "Smart solutions for greater efficiency.",
     shortSummary:
-      "Practical machine learning, intelligent document processing, and workflow automation engineered to remove manual bottlenecks safely.",
+      "Multi-agent orchestration, document-ready AI SaaS, and intelligent workflow automation engineered to remove manual bottlenecks safely.",
     heroHeadline:
       "Practical AI and workflow automation built for measurable operations.",
     overview: [
-      "Artificial intelligence delivers real value only when grounded in clean data, reliable guardrails, and clear business outcomes. Rupal helps organizations move past hype by identifying high-leverage operational workflows where automation and applied AI reduce cycle time and human error.",
-      "From intelligent document extraction and customer support copilots to event-driven back-office orchestration, we design systems with human-in-the-loop oversight, strict privacy boundaries, and transparent evaluation metrics.",
+      "Artificial intelligence delivers real value when grounded in clean data, reliable sandboxes, and clear business outcomes. Rupal ships practical AI products—from multi-agent SDLC orchestration to document-ready academic writing and automated messaging systems.",
+      "Every automated workflow is designed with privacy boundaries, tenant isolation, human-in-the-loop controls, and transparent quality checks.",
     ],
     iconName: "Cpu",
-    image: "/images/service-ai-cloud.jpg",
+    image: "/images/rupal-ai.jpg",
     imageAlt:
-      "Precision matte-black anodized aluminum compute hardware illuminated by a crisp crimson optical accent line",
+      "Sculpted obsidian and white 3D studio stage representing Rupal AI multi-agent orchestration",
     capabilities: [
       {
-        title: "Intelligent Workflow Automation",
+        title: "Multi-Agent AI Orchestration",
         description:
-          "Automated approval routing, reconciliation flows, onboarding pipelines, and cross-system event triggers replacing repetitive spreadsheet work.",
+          "Coordinated agent teams with sandboxed execution environments, circuit breakers, and structured handoffs for complex workflows.",
       },
       {
-        title: "Enterprise AI Copilots & RAG",
+        title: "Document & Research AI",
         description:
-          "Grounded retrieval-augmented assistants connected securely to your internal policies, SOPs, product manuals, and operational knowledge bases.",
+          "Grounded document Q&A, academic formatting engines, and structured data extraction pipelines tailored to real content workflows.",
       },
       {
-        title: "Document & Data Extraction",
+        title: "Messaging & Workflow Automation",
         description:
-          "Automated OCR and structured extraction pipelines for invoices, compliance forms, receipts, and logistics manifests with validation rules.",
+          "Automated multi-device messaging bots, onboarding sequences, approvals, and event-driven cross-system orchestration.",
       },
       {
-        title: "Predictive Analytics & Forecasting",
+        title: "Predictive & Operational Intelligence",
         description:
-          "Demand forecasting, anomaly detection, churn indicators, and operational routing intelligence built on your historical business data.",
+          "Scoring engines, anomaly detection, and recommendation layers built cleanly on top of your live operational data.",
       },
       {
-        title: "AI Evaluation & Guardrails",
+        title: "AI Guardrails & Tenant Isolation",
         description:
-          "Prompt security, citation verification, latency and cost monitoring, and human escalation workflows that keep automated outputs trustworthy.",
+          "Strict access control, prompt safety, schema-validated responses, and monitoring ensuring trustworthy production behavior.",
       },
     ],
     deliverables: [
-      "Automation opportunity assessment & ROI prioritization matrix",
-      "Data readiness & privacy governance blueprint",
-      "Working AI/automation pipeline deployed in your cloud environment",
-      "Evaluation harness measuring accuracy, latency, and unit cost",
-      "Human-in-the-loop review interface & monitoring dashboards",
+      "Automation opportunity assessment & architecture blueprint",
+      "Data readiness & tenant privacy design",
+      "Production AI / automation deployment",
+      "Structured output validation & evaluation harness",
+      "Operational dashboards & handover guide",
     ],
     techStack: [
+      "TypeScript",
       "Python",
-      "FastAPI",
-      "OpenAI / Gemini APIs",
-      "LangGraph",
-      "pgvector",
+      "Gemini AI",
+      "E2B Sandboxes",
+      "Node.js",
+      "Docker",
+      "PostgreSQL",
       "Redis",
-      "Temporal",
-      "Airflow",
-      "scikit-learn",
-      "Webhook Orchestration",
     ],
     idealFor: [
-      "Operations teams processing high volumes of documents or tickets",
-      "Logistics and supply-chain businesses optimizing dispatch decisions",
-      "Financial and compliance teams automating verification workflows",
-      "Knowledge-heavy organizations unlocking internal documentation",
+      "Organizations automating document, research, or support workflows",
+      "Founders building AI-native SaaS platforms",
+      "Teams deploying multi-device communication automation",
+      "Enterprises prioritizing private, isolated AI infrastructure",
     ],
-    relatedCaseStudySlug: "black-hat-md",
+    relatedCaseStudySlug: "rupal-ai",
     faqs: [
       {
-        question: "How do you keep our proprietary data private when using AI?",
+        question: "How do you keep proprietary data protected inside AI systems?",
         answer:
-          "We architect solutions around strict tenant isolation, enterprise zero-retention API configurations or self-hosted models where required, encrypted vector indexes, and role-based access controls so users only retrieve data they are authorized to see.",
+          "We design around tenant isolation, role-based access controls, sandboxed execution environments, and zero-leak retrieval boundaries so users access only authorized information.",
       },
       {
-        question: "Do we need a large data science team before starting?",
+        question: "Can we test your existing AI products before collaborating?",
         answer:
-          "No. We start with pragmatic, high-impact workflows that leverage your existing databases and operational tools, pairing clear engineering runbooks with simple interfaces your team can operate confidently.",
+          "Yes. Live deployments of Rupal AI and Rupal Scholar are accessible directly from our Projects page, or message us on WhatsApp for a guided walkthrough.",
       },
       {
-        question: "How do you prevent unreliable or fabricated AI outputs?",
+        question: "Do we need an internal data science team to get started?",
         answer:
-          "Every generative workflow we ship uses grounded source citations, structured schema validation, automated regression evaluation datasets, and confidence thresholds that route edge cases to human reviewers.",
+          "No. We handle architecture, integration, evaluation, and deployment—handing over clean systems your team can operate immediately.",
       },
     ],
     metaTitle: "AI & Workflow Automation Solutions for Enterprises",
     metaDescription:
-      "Deploy practical AI copilots, document automation, RAG systems, and intelligent workflow orchestration with Rupal Technologies Limited. Secure, measurable automation.",
+      "Deploy multi-agent AI platforms, document-ready AI SaaS, and intelligent workflow automation with Rupal Technologies Limited.",
     keywords: [
       "AI automation company Nigeria",
-      "business workflow automation Lagos",
-      "enterprise RAG development",
-      "document processing automation",
-      "applied AI consulting",
+      "multi-agent AI platform",
+      "document AI SaaS development",
+      "workflow automation Lagos",
     ],
   },
   {
@@ -251,98 +245,93 @@ export const services: ServiceItem[] = [
     shortTitle: "Cloud",
     tagline: "Scalable and secure infrastructure.",
     shortSummary:
-      "Resilient cloud architecture, Kubernetes orchestration, DevSecOps automation, and cost-disciplined infrastructure across AWS, Azure, and GCP.",
+      "Resilient cloud architecture, edge hosting, DevSecOps automation, and cost-disciplined deployments built for continuous availability.",
     heroHeadline:
       "Cloud infrastructure engineered for uptime, security, and cost discipline.",
     overview: [
-      "Modern software is only as dependable as the infrastructure beneath it. Our Cloud Solutions practice designs, migrates, and hardens cloud foundations that stay resilient under traffic spikes while maintaining clear visibility into every dollar spent.",
-      "We treat infrastructure as versioned software—using reproducible IaC templates, zero-trust networking, automated backups, and full-stack observability so deployments remain calm, auditable, and repeatable.",
+      "Modern software is only as dependable as the infrastructure beneath it. Our Cloud Solutions practice designs, migrates, and hardens cloud and edge deployments that stay fast under real demand while keeping monthly costs predictable.",
+      "From Vercel edge networks and Supabase cloud backends to containerized Docker services, we treat infrastructure as repeatable, observable engineering.",
     ],
     iconName: "Cloud",
-    image: "/images/service-ai-cloud.jpg",
+    image: "/images/rupal-cloud.jpg",
     imageAlt:
-      "Enterprise cloud compute architecture fins in matte black with refined crimson status illumination",
+      "Precision matte-black modular enterprise compute architecture on white stone with crimson optical line",
     capabilities: [
       {
-        title: "Cloud Architecture & Well-Architected Reviews",
+        title: "Edge & Cloud Architecture",
         description:
-          "Multi-AZ and multi-region topology design covering fault tolerance, latency budgets, disaster recovery (RPO/RTO), and compliance alignment.",
+          "Global CDN delivery, serverless functions, multi-AZ topology design, and low-latency routing tuned for African and global audiences.",
       },
       {
-        title: "Cloud Migration & Modernization",
+        title: "Cloud Migration & Containerization",
         description:
-          "Structured lift-and-shift, containerization, and serverless transitions from on-premise servers or fragile single-host setups.",
+          "Smooth transitions into Dockerized runtimes, Supabase, Firebase, AWS, GCP, or Vercel with minimal operational friction.",
       },
       {
-        title: "DevSecOps & CI/CD Pipelines",
+        title: "CI/CD & DevSecOps Pipelines",
         description:
-          "Automated build, security scanning, infrastructure provisioning, and zero-downtime deployment pipelines using GitHub Actions and Terraform.",
+          "Automated build checks, environment isolation, secret hygiene, and rapid preview deployments for every update.",
       },
       {
-        title: "Observability & Incident Readiness",
+        title: "Observability & Reliability",
         description:
-          "Centralized logging, distributed tracing, SLO alerting, and documented incident response playbooks that shrink mean time to recovery.",
+          "Structured logs, circuit breakers, uptime checks, and backup recovery drills keeping production systems predictable.",
       },
       {
-        title: "FinOps & Cloud Cost Optimization",
+        title: "Cloud Cost Optimization",
         description:
-          "Rightsizing, autoscaling guardrails, storage tiering, and reservation strategy that align infrastructure spend directly with business usage.",
+          "Lean hosting strategies, caching discipline, and smart resource sizing so infrastructure scales cleanly with revenue.",
       },
     ],
     deliverables: [
-      "Target-state cloud architecture & network security diagrams",
-      "Infrastructure as Code repository (Terraform / OpenTofu)",
-      "Container & CI/CD pipeline templates with secret management",
-      "Backup, failover & disaster recovery testing documentation",
-      "Observability dashboards, alert rules & cost-control budgets",
+      "Target cloud & edge deployment architecture",
+      "Container & CI/CD pipeline configuration",
+      "Security, IAM & secret-management setup",
+      "Backup & disaster-recovery documentation",
+      "Observability & cost-control guardrails",
     ],
     techStack: [
+      "Vercel",
+      "Supabase",
+      "Firebase",
+      "Docker",
       "AWS",
       "Google Cloud",
-      "Microsoft Azure",
-      "Vercel",
-      "Terraform",
-      "Kubernetes",
-      "Docker",
-      "GitHub Actions",
       "Cloudflare",
-      "OpenTelemetry",
-      "Prometheus",
-      "Grafana",
+      "GitHub Actions",
     ],
     idealFor: [
-      "Organizations outgrowing single-server hosting or manual deployments",
-      "Teams preparing for enterprise security reviews and traffic surges",
-      "Companies seeking lower cloud bills without sacrificing reliability",
-      "Distributed product teams needing standardized CI/CD foundations",
+      "Teams moving from fragile single servers to modern edge/cloud hosting",
+      "Products preparing for high-growth traffic and enterprise reviews",
+      "Organizations seeking predictable, lean cloud bills",
+      "Founders shipping fast multi-environment deployments",
     ],
-    relatedCaseStudySlug: "rupallib",
+    relatedCaseStudySlug: "corejoint",
     faqs: [
       {
-        question: "Which cloud providers do you support?",
+        question: "Which cloud platforms do you deploy on?",
         answer:
-          "We are cloud-pragmatic and architect across AWS, Google Cloud Platform, Microsoft Azure, and modern edge platforms such as Vercel and Cloudflare—selecting the platform that best fits your compliance, regional latency, and budget constraints.",
+          "We select the right platform for each workload—commonly Vercel, Supabase, Firebase, Cloudflare, AWS, Google Cloud, and Dockerized VPS environments.",
       },
       {
-        question: "Can you migrate our existing production system without downtime?",
+        question: "Can you optimize our current hosting costs?",
         answer:
-          "Yes. Using parallel staging environments, database replication, staged DNS cutovers, and rollback plans, we migrate production workloads incrementally with minimal or zero service interruption.",
+          "Yes. We review compute usage, caching layers, database queries, and storage tiers to remove waste without degrading uptime.",
       },
       {
-        question: "Do you help control unpredictable cloud bills?",
+        question: "Do you set up preview environments for testing?",
         answer:
-          "Every architecture we deliver includes tagging standards, budget anomaly alerts, autoscaling ceilings, and periodic rightsizing reviews so infrastructure spending stays predictable as demand grows.",
+          "Every modern build we deliver includes isolated preview environments so stakeholders review changes live before production rollout.",
       },
     ],
-    metaTitle: "Cloud Solutions, DevOps & Infrastructure Architecture",
+    metaTitle: "Cloud Solutions, Edge Hosting & DevSecOps Architecture",
     metaDescription:
-      "Scalable, secure cloud architecture, migrations, DevSecOps automation, and cost optimization across AWS, Azure, and GCP from Rupal Technologies Limited.",
+      "Scalable, secure cloud architecture, migrations, edge deployments, and cost optimization from Rupal Technologies Limited.",
     keywords: [
       "cloud solutions Lagos",
-      "cloud migration Nigeria",
-      "DevOps engineering services",
-      "AWS architecture consulting",
-      "cloud cost optimization",
+      "Vercel and Supabase deployment",
+      "DevOps engineering Nigeria",
+      "cloud infrastructure consulting",
     ],
   },
   {
@@ -352,94 +341,79 @@ export const services: ServiceItem[] = [
     shortTitle: "UI/UX Design",
     tagline: "Stunning UI/UX and product design.",
     shortSummary:
-      "Human-centered product design, scalable design systems, and WCAG-accessible interfaces crafted for clarity, elegance, and conversion.",
+      "High-contrast editorial design, scalable design systems, and WCAG-accessible interfaces crafted for elegance, speed, and conversion.",
     heroHeadline:
       "Interfaces designed for executive clarity, accessibility, and effortless use.",
     overview: [
-      "Software earns trust in the first second a user opens it. Our Digital Experience team combines UX research, information architecture, and refined visual craft to turn complex business workflows into calm, intuitive interfaces.",
-      "Rather than handing over isolated mockups, we build living component libraries and token-driven design systems that stay tightly synchronized with production code—accelerating every future release while preserving brand authority.",
+      "Software earns trust in the first second a user opens it. Our Digital Experience team combines information architecture, disciplined typography, and tactile visual craft to turn complex platforms into intuitive products.",
+      "From monochrome-and-crimson brand identities to mobile-first financial apps and fast micro-products, we design interfaces that stay tightly synchronized with production code.",
     ],
     iconName: "Palette",
-    image: "/images/hero-workspace.jpg",
+    image: "/images/rupal-hero.jpg",
     imageAlt:
-      "Minimalist sunlit architectural desk showcasing sleek dark-mode digital product dashboard on laptop",
+      "Minimalist sunlit white and black executive desk showcasing crisp digital product design",
     capabilities: [
       {
-        title: "UX Research & Product Discovery",
+        title: "Product UI/UX & Mobile-First Design",
         description:
-          "Stakeholder alignment, user journey mapping, task-flow analysis, and rapid prototyping to validate product decisions before engineering begins.",
+          "Focused onboarding, crisp dashboards, social feeds, and high-trust checkout/transfer flows built for real mobile screens.",
       },
       {
-        title: "Enterprise UI & Web Design",
+        title: "Corporate & Flagship Websites",
         description:
-          "High-contrast, editorial web experiences and dense operational dashboards designed to make complex information immediately scannable.",
+          "High-contrast, SEO-engineered web experiences communicating institutional authority with instant perceived speed.",
       },
       {
         title: "Design Systems & Token Libraries",
         description:
-          "Modular Figma component libraries paired with accessible code tokens covering typography, spacing, color contrast, and interaction states.",
+          "Theme-adaptive Light/Dark tokens, sculpted shadow elevation, typography scales, and reusable accessible UI components.",
       },
       {
-        title: "Accessibility & Inclusive Design",
+        title: "Accessibility & Responsive Craft",
         description:
-          "WCAG 2.2 AA contrast verification, keyboard navigation architecture, focus state design, and screen-reader-friendly content hierarchy.",
-      },
-      {
-        title: "Interactive Prototyping & Usability Audits",
-        description:
-          "Clickable prototypes for investor demos and user testing, alongside structured heuristic audits of existing digital products.",
+          "WCAG 2.2 AA contrast verification, keyboard navigation, generous tap targets, and reduced-motion-safe choreography.",
       },
     ],
     deliverables: [
-      "User flows, sitemaps & annotated wireframes",
-      "High-fidelity responsive UI screens (desktop, tablet, mobile)",
-      "Interactive Figma prototype for validation & alignment",
-      "Documented Figma design system & UI token specification",
-      "Engineering handoff notes & accessibility QA checklist",
+      "User flows & information architecture",
+      "High-fidelity responsive UI screens (Light & Dark modes)",
+      "Living design system & CSS token library",
+      "Accessibility & interaction polish checklist",
     ],
     techStack: [
-      "Figma",
-      "Design Tokens",
       "Tailwind CSS",
-      "Storybook",
+      "Design Tokens",
       "WCAG 2.2 AA",
-      "Motion Prototyping",
-      "Information Architecture",
-      "Usability Testing",
+      "Motion Choreography",
+      "Responsive Systems",
+      "Figma",
     ],
     idealFor: [
-      "Companies rebranding or elevating flagship customer portals",
-      "B2B SaaS teams turning complex workflows into intuitive experiences",
-      "New ventures validating product direction through interactive prototypes",
-      "Engineering organizations seeking a unified cross-product design system",
+      "Brands elevating flagship web platforms and investor presence",
+      "FinTech, EdTech, and SaaS teams demanding crisp mobile-first UX",
+      "Businesses adopting dark/light design systems",
     ],
     relatedCaseStudySlug: "rupal-portfolio",
     faqs: [
       {
-        question: "Do you design for both marketing websites and complex web apps?",
+        question: "Do you design both corporate websites and product apps?",
         answer:
-          "Yes. We design high-converting corporate web platforms alongside data-rich SaaS dashboards, mobile applications, admin consoles, and patient or customer portals.",
+          "Yes—we craft marketing websites, financial apps, social platforms, AI workspaces, and high-speed micro-sites.",
       },
       {
-        question: "How closely do designers work with engineers?",
+        question: "Do you include Light & Dark theme systems?",
         answer:
-          "Designers and frontend engineers collaborate from wireframing through final visual QA. Component states, responsive breakpoints, accessibility semantics, and loading behaviors are defined together before handoff.",
-      },
-      {
-        question: "Can you redesign an existing product without rebuilding everything?",
-        answer:
-          "Yes. We often execute progressive UX upgrades—starting with design tokens, navigation clarity, and highest-impact screens so your team delivers visible improvements quickly.",
+          "Yes. Our modern UI architectures support seamless dual-theme color tokens with zero flash on page load.",
       },
     ],
     metaTitle: "Digital Experience & UI/UX Product Design Services",
     metaDescription:
-      "Strategic UX research, executive UI design, accessible design systems, and interactive prototyping by Rupal Technologies Limited.",
+      "Strategic UI/UX product design, high-contrast brand websites, accessible design systems, and dual-theme engineering by Rupal Technologies Limited.",
     keywords: [
       "UI UX design agency Lagos",
       "product design company Nigeria",
-      "design systems engineering",
-      "enterprise dashboard design",
       "accessible web design",
+      "design systems",
     ],
   },
   {
@@ -449,92 +423,77 @@ export const services: ServiceItem[] = [
     shortTitle: "Consulting",
     tagline: "Expert advice for digital transformation.",
     shortSummary:
-      "Vendor-neutral advisory covering technology strategy, architecture audits, digital transformation roadmaps, and engineering leadership.",
+      "Clear, vendor-neutral technical advisory covering product strategy, architecture reviews, MVP scoping, and collaboration readiness.",
     heroHeadline:
       "Clear technical judgment for high-stakes digital transformation.",
     overview: [
-      "Technology investments fail when strategy drifts away from execution reality. Rupal's Tech Consulting practice brings senior architectural judgment directly to founders, CTOs, and executive teams navigating critical build-or-buy decisions, platform migrations, and organizational scale.",
-      "We deliver crisp, evidence-based recommendations—free of vendor bias—so leadership teams can prioritize the highest-value initiatives, de-risk delivery, and build internal technical capability that lasts.",
+      "Technology investments succeed when strategy stays anchored to execution reality. Rupal brings direct founder-level architectural judgment to partners, investors, and founders making critical product and infrastructure decisions.",
+      "We give honest assessments of trade-offs, security risks, and delivery horizons—free of vendor bias—so every initiative moves forward decisively.",
     ],
     iconName: "ShieldCheck",
-    image: "/images/hq-architecture.jpg",
+    image: "/images/rupal-hq.jpg",
     imageAlt:
-      "Contemporary dark-glass and brushed-steel corporate headquarters representing executive technology advisory",
+      "Luxury monochrome and crimson corporate headquarters facade representing executive technology advisory",
     capabilities: [
       {
-        title: "Digital Transformation Roadmaps",
+        title: "Product Strategy & MVP Scoping",
         description:
-          "Phased modernization plans connecting executive KPIs, budget realities, operational readiness, and measurable technical milestones.",
+          "Turning ambitious concepts into crisp, buildable specifications prioritized by user impact and speed to market.",
       },
       {
-        title: "Architecture & Codebase Audits",
+        title: "Architecture & Security Audits",
         description:
-          "Independent reviews of performance bottlenecks, security exposure, scalability limits, and maintainability risks across existing systems.",
-      },
-      {
-        title: "Build-vs-Buy & Vendor Evaluation",
-        description:
-          "Structured total-cost-of-ownership assessments comparing custom engineering, SaaS platforms, and hybrid integration architectures.",
+          "Independent assessments of performance bottlenecks, authentication hygiene, data isolation, and scalability ceilings.",
       },
       {
         title: "Technical Due Diligence",
         description:
-          "Pre-investment and pre-acquisition assessments of software assets, engineering processes, cloud spend, and IP hygiene.",
+          "Objective evaluation of software systems, deployment pipelines, and roadmap feasibility for investors and partners.",
       },
       {
-        title: "Security & Compliance Readiness",
+        title: "Strategic Collaboration & Co-Building",
         description:
-          "Practical gap assessments aligned with OWASP, ISO 27001 principles, and regional data protection obligations including NDPA.",
+          "Aligning engineering, design, and business milestones for joint ventures and long-term platform partnerships.",
       },
     ],
     deliverables: [
-      "Executive assessment report with prioritized risk matrix",
-      "12–24 month phased transformation & investment roadmap",
-      "Target enterprise architecture & integration recommendations",
-      "Vendor/platform comparison scorecard with TCO modeling",
-      "Engineering team structure & delivery governance recommendations",
+      "Prioritized technical assessment & risk matrix",
+      "Phased product & investment roadmap",
+      "Target architecture & stack recommendations",
+      "Execution milestones & launch checklist",
     ],
     techStack: [
-      "Enterprise Architecture",
-      "TOGAF Principles",
-      "Well-Architected Frameworks",
-      "NDPA / GDPR Readiness",
-      "OWASP ASVS",
-      "Agile / DevOps Governance",
-      "TCO Modeling",
+      "System Architecture",
+      "Security Hygiene",
+      "NDPA Readiness",
+      "MVP Roadmapping",
+      "Technical Due Diligence",
     ],
     idealFor: [
-      "Executive leaders planning major platform or ERP modernization",
-      "Founders needing senior technical architecture guidance before hiring",
-      "Enterprises recovering stalled or over-budget software initiatives",
-      "Investors evaluating the technical foundation of software companies",
+      "Founders validating architecture before committing full capital",
+      "Investors evaluating technology platforms and partnerships",
+      "Organizations modernizing legacy workflows",
     ],
-    relatedCaseStudySlug: "gadgetshield",
+    relatedCaseStudySlug: "rupal-scholar",
     faqs: [
       {
-        question: "Is your consulting advice independent of specific software vendors?",
+        question: "How quickly can we schedule a consulting or investor call?",
         answer:
-          "Yes. We do not earn reseller commissions from cloud providers or SaaS vendors. Recommendations are driven solely by reliability, total cost of ownership, maintainability, and fit for your organization.",
+          "Reach out directly on WhatsApp (+234 703 145 2351) or email rupalinvestor@gmail.com to book a focused discussion quickly.",
       },
       {
-        question: "How long does an architecture or transformation audit take?",
+        question: "Are you open to joint ventures and technical partnerships?",
         answer:
-          "Focused codebase or cloud audits typically run 2 to 4 weeks, concluding with a written executive briefing, prioritized remediation backlog, and live Q&A session with your leadership and engineering teams.",
-      },
-      {
-        question: "Can Rupal execute the roadmap after consulting concludes?",
-        answer:
-          "If you choose to continue together, our engineering, cloud, and design teams can transition directly into delivery. You are equally free to execute the roadmap using your internal team or another partner.",
+          "Yes. Rupal Technologies Limited welcomes product collaborations, enterprise implementations, and strategic investor conversations.",
       },
     ],
-    metaTitle: "Technology Consulting & Digital Transformation Advisory",
+    metaTitle: "Technology Consulting & Strategic Advisory",
     metaDescription:
-      "Vendor-neutral technology strategy, architecture audits, technical due diligence, and digital transformation roadmaps from Rupal Technologies Limited.",
+      "Vendor-neutral technology strategy, architecture reviews, technical due diligence, and partnership advisory from Rupal Technologies Limited.",
     keywords: [
       "tech consulting Lagos",
-      "digital transformation consulting Nigeria",
-      "software architecture audit",
-      "IT strategy advisory Africa",
+      "digital transformation Nigeria",
+      "software architecture advisory",
       "technical due diligence",
     ],
   },
@@ -545,96 +504,79 @@ export const services: ServiceItem[] = [
     shortTitle: "Databases",
     tagline: "Reliable data solutions for your business.",
     shortSummary:
-      "High-integrity database design, performance tuning, zero-downtime migrations, backup resilience, and modern analytics foundations.",
+      "High-integrity PostgreSQL, Supabase, and Firestore data modeling, Row Level Security (RLS), performance tuning, and safe schema evolution.",
     heroHeadline:
       "Data architectures built for integrity, speed, and zero-surprise recovery.",
     overview: [
-      "Every critical business decision rests on trustworthy, responsive data. Rupal designs and hardens transactional and analytical data layers—ensuring queries stay fast as tables grow into hundreds of millions of rows and recovery objectives remain proven rather than assumed.",
-      "Whether optimizing an overloaded PostgreSQL cluster, consolidating fragmented legacy databases, or standing up a clean reporting warehouse, we engineer data platforms with strict governance, observability, and repeatable automation.",
+      "Every dependable product rests on trustworthy data. Rupal designs transactional and realtime databases—enforcing Row Level Security (RLS), cryptographic auditability, tested security rules, and predictable query speed as datasets scale.",
+      "From financial ledgers powering Rupal’s P2P workflows to IMEI registries in RupalShield and Firestore security rules in Rupal Link, data integrity comes first.",
     ],
     iconName: "Database",
-    image: "/images/case-fintech.jpg",
+    image: "/images/rupal-fintech.jpg",
     imageAlt:
-      "Matte-black laptop and phone displaying structured multi-currency enterprise financial data architecture",
+      "Monochrome financial data interface resting on marble and slate with crimson status accents",
     capabilities: [
       {
-        title: "Relational & NoSQL Schema Architecture",
+        title: "Relational & Realtime Schema Design",
         description:
-          "Normalized transactional modeling, partitioning strategies, and purposeful indexing across PostgreSQL, MySQL, SQL Server, and MongoDB.",
+          "Clean normalized modeling, indexing strategies, and transactional RPCs across PostgreSQL, Supabase, and Firestore.",
       },
       {
-        title: "Performance Tuning & Query Optimization",
+        title: "Row Level Security & Access Control",
         description:
-          "Execution-plan diagnostics, lock contention resolution, connection pooling, caching tiers, and read-replica scaling.",
+          "Strict tenant isolation, tested security rules, and policy-level enforcement protecting sensitive user and financial data.",
       },
       {
-        title: "Zero-Downtime Database Migrations",
+        title: "Query Optimization & Scaling",
         description:
-          "Controlled schema evolution, cross-engine migrations, and dual-write validation preserving referential integrity under live traffic.",
+          "Bottleneck diagnostics, composite indexing, connection pooling, and caching strategies keeping responses consistently fast.",
       },
       {
-        title: "High Availability & Disaster Recovery",
+        title: "Safe Migrations & Recovery",
         description:
-          "Point-in-time recovery (PITR), automated failover topologies, encrypted off-site backups, and scheduled restoration drills.",
-      },
-      {
-        title: "Data Warehousing & BI Pipelines",
-        description:
-          "Reliable ETL/ELT pipelines consolidating operational systems into clean analytics models powering executive reporting and forecasting.",
+          "Versioned schema evolution, encrypted automated backups, and repeatable restoration planning.",
       },
     ],
     deliverables: [
-      "Entity-relationship diagrams & indexing strategy documentation",
-      "Versioned migration scripts & rollback procedures",
-      "Before-and-after query performance benchmark reports",
-      "Automated backup, PITR & failover verification runbooks",
-      "Data dictionary & access-control governance policy",
+      "Schema model & indexing strategy",
+      "RLS / security rules policy suite",
+      "Migration scripts & backup checklist",
+      "Performance diagnostics & optimization report",
     ],
     techStack: [
       "PostgreSQL",
-      "MySQL",
-      "Microsoft SQL Server",
+      "Supabase",
+      "Firestore",
+      "Row Level Security",
       "Redis",
-      "MongoDB",
-      "BigQuery",
-      "ClickHouse",
-      "dbt",
-      "PgBouncer",
-      "Prisma / Drizzle",
+      "SQL Optimization",
     ],
     idealFor: [
-      "High-transaction platforms experiencing slow queries or locking issues",
-      "Financial and commerce systems requiring strict ACID audit integrity",
-      "Growing organizations uniting siloed spreadsheets and databases",
-      "Teams hardening disaster recovery ahead of enterprise audits",
+      "FinTech and registry apps requiring strict audit integrity",
+      "Platforms experiencing slow queries as user records grow",
+      "Teams hardening multi-tenant database security",
     ],
     relatedCaseStudySlug: "gadgetshield",
     faqs: [
       {
-        question: "Can you fix slow production queries without rewriting our app?",
+        question: "Do you enforce database security at the row level?",
         answer:
-          "Often, yes. Targeted indexing, query rewrites, connection pooling, materialized views, and caching tiers frequently eliminate the majority of latency bottlenecks without requiring a full application overhaul.",
+          "Yes. On PostgreSQL/Supabase builds we pair strict Row Level Security (RLS) with parameterized RPC routines, and on Firebase we write tested Firestore security rules.",
       },
       {
-        question: "How do you validate that our backups actually work?",
+        question: "Can you optimize an existing database without a full rewrite?",
         answer:
-          "An untested backup is not a recovery plan. We configure automated encrypted backups with point-in-time recovery and establish documented, repeatable restore drills into isolated environments to measure real recovery time.",
-      },
-      {
-        question: "Which databases do you recommend for most new enterprise products?",
-        answer:
-          "PostgreSQL is our default foundation for most transactional workloads thanks to its ACID rigor, extensibility, JSONB support, and vector capabilities via pgvector—augmented with Redis, ClickHouse, or cloud warehouses where workload patterns warrant.",
+          "In most cases, targeted indexing, query refactors, RLS cleanup, and caching resolve major bottlenecks cleanly without rewriting your frontend.",
       },
     ],
-    metaTitle: "Database Solutions — Architecture, Tuning & Migrations",
+    metaTitle: "Database Solutions — Architecture, RLS & Optimization",
     metaDescription:
-      "Reliable PostgreSQL, SQL Server, MySQL, and analytics database architecture, query optimization, HA/DR, and zero-downtime migrations by Rupal Technologies Limited.",
+      "Reliable PostgreSQL, Supabase, and Firestore database architecture, Row Level Security, migrations, and performance tuning by Rupal Technologies Limited.",
     keywords: [
       "database solutions Lagos",
-      "PostgreSQL consulting Nigeria",
-      "database migration services",
-      "query optimization specialists",
-      "data warehouse engineering",
+      "PostgreSQL Supabase consulting",
+      "Row Level Security engineering",
+      "database optimization Nigeria",
     ],
   },
 ];

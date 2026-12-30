@@ -3,17 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  ArrowUpRight,
   CheckCircle2,
   Code2,
-  Github,
   Handshake,
   Lightbulb,
+  Mail,
   MapPin,
   TrendingUp,
 } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
-import { siteConfig } from "@/lib/site-config";
+import { getMailtoUrl, getWhatsAppUrl, siteConfig } from "@/lib/site-config";
 import {
   brandPillars,
   engineeringPrinciples,
@@ -23,19 +22,19 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { Reveal } from "@/components/ui/Reveal";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { LazyTeamCarousel } from "@/components/sections/HomeLazyIslands";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export const metadata = buildMetadata({
   title: "About Rupal Technologies Limited",
   description:
-    "Learn about Rupal Technologies Limited, founded by Yisau David Oreoluwa—our mission, core pillars, engineering philosophy, and team in Lagos, Nigeria.",
+    "Learn about Rupal Technologies Limited, founded by Yisau David Oreoluwa—our mission, core pillars, engineering philosophy, and vision in Lagos, Nigeria.",
   path: "/about",
   keywords: [
     "about Rupal Technologies Limited",
     "Yisau David Oreoluwa",
     "software engineering company Lagos Nigeria",
-    "technology partner Africa",
   ],
 });
 
@@ -65,7 +64,6 @@ export default function AboutPage() {
     <>
       <JsonLd data={breadcrumbSchema} />
 
-      {/* Hero */}
       <section className="bg-canvas py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <Breadcrumbs
@@ -87,18 +85,15 @@ export default function AboutPage() {
                 <strong className="text-ink">{siteConfig.founder.name}</strong>{" "}
                 ({siteConfig.founder.role}), Rupal Technologies Limited is an
                 engineering-led technology company headquartered in Lagos,
-                Nigeria. We partner with ambitious businesses, institutions, and
-                ventures to build software that solves real operational
-                challenges without unnecessary complexity.
+                Nigeria. We build FinTech, AI orchestration, EdTech, security,
+                and enterprise software solutions crafted for real operational
+                impact.
               </p>
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
                 Our philosophy is captured in three words:{" "}
                 <strong className="text-ink">
                   Technology. Innovation. Impact.
-                </strong>{" "}
-                Every architecture decision, interface screen, and automation
-                workflow is measured by how clearly it serves users and
-                strengthens your business over the long term.
+                </strong>
               </p>
             </div>
 
@@ -106,8 +101,8 @@ export default function AboutPage() {
               <div className="overflow-hidden rounded-2xl bg-deep-black shadow-rupal-lg">
                 <div className="relative aspect-[16/10] w-full">
                   <Image
-                    src="/images/hq-architecture.jpg"
-                    alt="Modern dark-glass corporate headquarters representing Rupal Technologies Limited in Lagos, Nigeria"
+                    src="/images/rupal-hq.jpg"
+                    alt="Rupal Technologies Limited contemporary black-glass and white headquarters facade with crimson accent lighting"
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 42vw"
@@ -161,22 +156,23 @@ export default function AboutPage() {
                 </p>
                 <div className="mt-7 flex flex-wrap gap-3">
                   <a
-                    href={siteConfig.founder.github}
+                    href={getWhatsAppUrl(
+                      "Hello Yisau, I would like to connect regarding a collaboration with Rupal Technologies Limited."
+                    )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-ink px-5 py-2.5 text-sm font-semibold text-canvas shadow-rupal-sm transition-colors hover:bg-crimson hover:text-white"
+                    className="btn-crimson-glow inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-crimson px-5 py-2.5 text-sm font-semibold text-white hover:bg-crimson-hover"
                   >
-                    <Github className="h-4 w-4" aria-hidden="true" />
-                    GitHub Profile
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    <WhatsAppIcon className="h-4 w-4" />
+                    Message on WhatsApp
                   </a>
-                  <Link
-                    href="/work"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-subtle px-5 py-2.5 text-sm font-semibold text-ink shadow-rupal-xs transition-all hover:text-crimson-text hover:shadow-rupal-sm"
+                  <a
+                    href={getMailtoUrl("Direct Inquiry — Rupal Technologies Limited")}
+                    className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-subtle px-5 py-2.5 text-sm font-semibold text-ink shadow-rupal-xs transition-all hover:text-crimson-text hover:shadow-rupal-sm"
                   >
-                    Explore Shipped Projects
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                    {siteConfig.email}
+                  </a>
                 </div>
               </div>
             </div>
@@ -225,7 +221,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Lazy-Loaded Auto-Sliding Team Carousel */}
       <LazyTeamCarousel />
 
       {/* 4 Brand Pillars */}
@@ -261,8 +256,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Engineering Principles & Why Choose Rupal */}
-      <section className="bg-canvas py-20 lg:py-28">
+      {/* Engineering Principles & Commitments */}
+      <section className="bg-canvas py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="grid gap-14 lg:grid-cols-12">
             <div className="lg:col-span-6">
@@ -271,7 +266,6 @@ export default function AboutPage() {
                 index="02"
                 title="How We"
                 highlight="Think & Build."
-                description="Strong software organizations protect simplicity, security, and transparency under pressure."
               />
               <div className="mt-10 space-y-5">
                 {engineeringPrinciples.map((principle) => (
@@ -296,7 +290,6 @@ export default function AboutPage() {
                 index="03"
                 title="What Partners"
                 highlight="Expect."
-                description="Every engagement is structured around accountability, open communication, and code you own outright."
               />
               <ul className="mt-10 space-y-4">
                 {whyChooseRupal.map((item) => (
@@ -322,17 +315,11 @@ export default function AboutPage() {
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
-                  href="/services"
+                  href="/work"
                   className="inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-ink px-6 py-3 text-sm font-semibold text-canvas shadow-rupal-sm transition-all hover:bg-crimson hover:text-white hover:shadow-rupal-crimson"
                 >
-                  Explore Services
+                  Explore Projects
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  href="/careers"
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-card px-6 py-3 text-sm font-semibold text-ink shadow-rupal-xs transition-all hover:shadow-rupal-sm"
-                >
-                  Join Our Team
                 </Link>
               </div>
             </div>

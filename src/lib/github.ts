@@ -4,23 +4,29 @@ import { siteConfig } from "@/lib/site-config";
 interface GitHubRepo {
   name: string;
   description: string | null;
-  html_url: string;
   homepage: string | null;
   language: string | null;
   topics?: string[];
-  fork: boolean;
-  stargazers_count: number;
+  private?: boolean;
+  fork?: boolean;
   pushed_at: string;
   updated_at: string;
 }
 
-const EXCLUDED_REPOS = new Set([siteConfig.githubUsername.toLowerCase()]);
+/**
+ * Exclude the GitHub profile config repo and this corporate website repo itself
+ * so only product/client implementations are rendered.
+ */
+const EXCLUDED_REPOS = new Set([
+  siteConfig.githubUsername.toLowerCase(),
+  "rupaltechnologies",
+]);
 
 const fallbackImages = [
-  "/images/service-engineering.jpg",
-  "/images/service-ai-cloud.jpg",
-  "/images/case-fintech.jpg",
-  "/images/case-logistics.jpg",
+  "/images/rupal-studio.jpg",
+  "/images/rupal-ai.jpg",
+  "/images/rupal-cloud.jpg",
+  "/images/rupal-fintech.jpg",
 ];
 
 function formatTitleFromSlug(name: string): string {
@@ -30,30 +36,36 @@ function formatTitleFromSlug(name: string): string {
 }
 
 /**
- * Fetches live public repositories from https://github.com/yisaudavidoreoluwa
- * (revalidated hourly), enriching known shipped repos with curated architectural
- * detail and automatically displaying any newly pushed repositories.
- * Gracefully falls back to `curatedProjects` when offline or rate-limited.
+ * Synchronizes BOTH private and public projects when GITHUB_TOKEN is provided
+ * (using `/user/repos?visibility=all&affiliation=owner`), or public repos only
+ * when unauthenticated.
+ *
+ * SECURITY / IP PRIVACY:
+ * Source code repository URLs (`html_url`) are NEVER returned or rendered
+ * publicly — only live deployment site links (`liveUrl`) and project summaries.
  */
 export async function getCompletedProjects(): Promise<ProjectItem[]> {
+  const token = process.env.GITHUB_TOKEN?.trim();
+
   try {
     const headers: Record<string, string> = {
       Accept: "application/vnd.github+json",
       "User-Agent": "rupal-technologies-website",
     };
 
-    if (process.env.GITHUB_TOKEN?.trim()) {
-      headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN.trim()}`;
+    const endpoint = token
+      ? "https://api.github.com/user/repos?visibility=all&affiliation=owner&per_page=100&sort=updated"
+      : `https://api.github.com/users/${siteConfig.githubUsername}/repos?per_page=100&sort=updated`;
+
+    if (token) {
+      headers.Authorization = `Bearer ${token}`;
     }
 
-    const res = await fetch(
-      `https://api.github.com/users/${siteConfig.githubUsername}/repos?per_page=100&sort=updated`,
-      {
-        headers,
-        next: { revalidate: 3600 },
-        signal: AbortSignal.timeout(4000),
-      }
-    );
+    const res = await fetch(endpoint, {
+      headers,
+      next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(4000),
+    });
 
     if (!res.ok) {
       return curatedProjects;
@@ -64,78 +76,109 @@ export async function getCompletedProjects(): Promise<ProjectItem[]> {
       return curatedProjects;
     }
 
-    const validRepos = repos.filter(
-      (repo) => !EXCLUDED_REPOS.has(repo.name.toLowerCase())
-    );
-
     const curatedByRepo = new Map(
       curatedProjects.map((project) => [project.repoName.toLowerCase(), project])
     );
 
-    const merged: ProjectItem[] = validRepos.map((repo, idx) => {
-      const existing = curatedByRepo.get(repo.name.toLowerCase());
-      if (existing) {
-        return {
-          ...existing,
-          repoUrl: repo.html_url || existing.repoUrl,
+    const seen = new Set<string>();
+    const merged: ProjectItem[] = [];
+
+    // 1) Merge live metadata into every curated private/public project first
+    const repoByName = new Map(
+      repos.map((r) => [r.name.toLowerCase(), r])
+    );
+
+    for (const curated of curatedProjects) {
+      const liveRepo = repoByName.get(curated.repoName.toLowerCase());
+      seen.add(curated.repoName.toLowerCase());
+
+      if (liveRepo) {
+        merged.push({
+          ...curated,
           liveUrl:
-            repo.homepage && repo.homepage.trim().length > 0
-              ? repo.homepage.trim()
-              : existing.liveUrl,
-          language: repo.language || existing.language,
-          stars: repo.stargazers_count ?? existing.stars,
-          updatedAt: (repo.pushed_at || repo.updated_at || existing.updatedAt).slice(
-            0,
-            10
-          ),
-          isFork: repo.fork,
-        };
+            liveRepo.homepage && liveRepo.homepage.trim().length > 0
+              ? liveRepo.homepage.trim()
+              : curated.liveUrl,
+          language: liveRepo.language || curated.language,
+          visibility: liveRepo.private ? "Private" : curated.visibility,
+          updatedAt: (
+            liveRepo.pushed_at ||
+            liveRepo.updated_at ||
+            curated.updatedAt
+          ).slice(0, 10),
+        });
+      } else {
+        merged.push(curated);
+      }
+    }
+
+    // 2) Automatically surface any additional private/public repos not yet curated
+    repos.forEach((repo, idx) => {
+      const key = repo.name.toLowerCase();
+      if (seen.has(key) || EXCLUDED_REPOS.has(key) || curatedByRepo.has(key)) {
+        return;
       }
 
-      const slug = repo.name.toLowerCase().replace(/[^a-z0-9-]+/g, "-");
-      return {
+      const slug = key.replace(/[^a-z0-9-]+/g, "-");
+      const title = formatTitleFromSlug(repo.name);
+      const isPrivate = Boolean(repo.private);
+      const cleanLive =
+        repo.homepage &&
+        repo.homepage.trim().length > 0 &&
+        !repo.homepage.includes("github.com")
+          ? repo.homepage.trim()
+          : undefined;
+
+      merged.push({
         slug,
         repoName: repo.name,
-        index: String(idx + 1).padStart(2, "0"),
-        title: formatTitleFromSlug(repo.name),
-        clientCategory: repo.fork
-          ? "Extended Open-Source Engineering"
-          : "Rupal Shipped Engineering Project",
-        statusLabel: repo.fork ? "Shipped · Customized" : "Shipped · Live Repo",
+        index: String(merged.length + 1).padStart(2, "0"),
+        title,
+        clientCategory: isPrivate
+          ? "Private Rupal Technologies Implementation"
+          : "Shipped Rupal Digital Product",
+        statusLabel: isPrivate ? "Private · Build" : "Live · Platform",
+        visibility: isPrivate ? "Private" : "Public",
         industry: "Software Engineering",
         services: ["software-engineering"],
         image: fallbackImages[idx % fallbackImages.length],
-        imageAlt: `${formatTitleFromSlug(repo.name)} — software engineering project by Rupal Technologies Limited`,
+        imageAlt: `${title} — software platform engineered by Rupal Technologies Limited`,
         summary:
           repo.description?.trim() ||
-          "A production repository maintained and shipped by Rupal Technologies Limited.",
+          "A custom platform engineered and maintained by Rupal Technologies Limited.",
         challenge:
-          "Addressing a real operational or digital-experience need with clean, maintainable, and deployable engineering.",
+          "Solving a real operational or digital product challenge with secure, scalable, and maintainable engineering.",
         solution:
           repo.description?.trim() ||
-          "Architected, implemented, and published transparently on GitHub with modern web tooling.",
+          "Designed, implemented, and prepared for real-world production deployment by Rupal Technologies Limited.",
         architectureHighlights: [
-          `Primary implementation language: ${repo.language || "Web / JavaScript"}`,
-          "Version-controlled and maintained publicly on GitHub",
-          repo.homepage
-            ? `Live production deployment available at ${repo.homepage}`
-            : "Structured for rapid cloud or Vercel deployment",
+          `Primary engineering language: ${repo.language || "Modern Web Stack"}`,
+          isPrivate
+            ? "Private proprietary build — live demonstration available upon request"
+            : "Production-ready web implementation by Rupal Technologies Limited",
+          cleanLive
+            ? `Live deployment active at ${cleanLive}`
+            : "Configured for secure cloud & Vercel deployment",
         ],
         outcomes: [
           {
-            label: "Source Control",
-            value: "Public Repo",
-            detail: "Openly inspectable on GitHub",
+            label: "Visibility",
+            value: isPrivate ? "Private Build" : "Live Product",
+            detail: isPrivate
+              ? "Proprietary implementation owned by Rupal"
+              : "Accessible public platform",
           },
           {
             label: "Stack",
             value: repo.language || "Multi-Stack",
-            detail: "Primary detected repository language",
+            detail: "Primary detected engineering stack",
           },
           {
-            label: "Status",
-            value: repo.homepage ? "Deployed" : "Shipped",
-            detail: repo.homepage ? "Live preview active" : "Repository published",
+            label: "Access",
+            value: cleanLive ? "Live Site" : "On Request",
+            detail: cleanLive
+              ? "Direct live deployment link available"
+              : "Request a walkthrough via WhatsApp",
           },
         ],
         techStack: Array.from(
@@ -145,42 +188,20 @@ export async function getCompletedProjects(): Promise<ProjectItem[]> {
             )
           )
         ),
-        language: repo.language || "Software",
-        repoUrl: repo.html_url,
-        liveUrl:
-          repo.homepage && repo.homepage.trim().length > 0
-            ? repo.homepage.trim()
-            : undefined,
+        language: repo.language || (isPrivate ? "Private" : "Web"),
+        liveUrl: cleanLive,
         updatedAt: (repo.pushed_at || repo.updated_at || "2026-01-01").slice(
           0,
           10
         ),
-        stars: repo.stargazers_count ?? 0,
         featured: false,
-        isFork: repo.fork,
-      };
+      });
     });
 
-    // Ensure flagship curated order first, followed by newly discovered repos
-    const orderMap = new Map(
-      curatedProjects.map((p, index) => [p.slug.toLowerCase(), index])
-    );
-
-    return merged
-      .sort((a, b) => {
-        const idxA = orderMap.has(a.slug.toLowerCase())
-          ? (orderMap.get(a.slug.toLowerCase()) as number)
-          : 999;
-        const idxB = orderMap.has(b.slug.toLowerCase())
-          ? (orderMap.get(b.slug.toLowerCase()) as number)
-          : 999;
-        if (idxA !== idxB) return idxA - idxB;
-        return b.updatedAt.localeCompare(a.updatedAt);
-      })
-      .map((item, i) => ({
-        ...item,
-        index: String(i + 1).padStart(2, "0"),
-      }));
+    return merged.map((item, i) => ({
+      ...item,
+      index: String(i + 1).padStart(2, "0"),
+    }));
   } catch {
     return curatedProjects;
   }
@@ -190,5 +211,7 @@ export async function getCompletedProjectBySlug(
   slug: string
 ): Promise<ProjectItem | undefined> {
   const all = await getCompletedProjects();
-  return all.find((project) => project.slug.toLowerCase() === slug.toLowerCase());
+  return all.find(
+    (project) => project.slug.toLowerCase() === slug.toLowerCase()
+  );
 }

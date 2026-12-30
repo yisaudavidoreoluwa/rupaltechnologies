@@ -1,11 +1,11 @@
 import React from "react";
-import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
-import { siteConfig } from "@/lib/site-config";
+import { getMailtoUrl, getWhatsAppUrl, siteConfig } from "@/lib/site-config";
 import { careerTracks, engineeringPrinciples } from "@/data/company";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { Reveal } from "@/components/ui/Reveal";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -13,13 +13,12 @@ import { JsonLd } from "@/components/seo/JsonLd";
 export const metadata = buildMetadata({
   title: "Careers & Talent Network",
   description:
-    "Join Rupal Technologies Limited's engineering and design talent network. We work with senior full-stack engineers, AI specialists, cloud architects, and product designers.",
+    "Connect with Rupal Technologies Limited's engineering and design talent network. Reach out directly via WhatsApp or email.",
   path: "/careers",
   keywords: [
     "software engineering jobs Lagos",
     "tech careers Nigeria",
     "remote engineering roles Africa",
-    "Rupal Technologies careers",
   ],
 });
 
@@ -57,9 +56,9 @@ export default function CareersPage() {
             <span className="text-crimson-text">Lasts.</span>
           </h1>
           <p className="animate-hero-rise-delay-1 mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-            We care deeply about craft, clarity, and shipping dependable systems
-            for real organizations. Introduce yourself to our Lagos-headquartered
-            engineering and design talent network.
+            We care deeply about craft, clarity, and shipping real software for
+            meaningful problems. Introduce yourself directly via email or
+            WhatsApp.
           </p>
         </div>
       </section>
@@ -94,8 +93,7 @@ export default function CareersPage() {
           <SectionHeader
             eyebrow="Talent Network"
             title="Disciplines We"
-            highlight="Hire For."
-            description="We continuously connect with exceptional builders across these tracks. Share your portfolio or GitHub to be considered for upcoming engagements and permanent roles."
+            highlight="Collaborate With."
           />
 
           <div className="mt-12 grid gap-6 md:grid-cols-2">
@@ -133,16 +131,25 @@ export default function CareersPage() {
                     ))}
                   </div>
 
-                  <div className="mt-7 pt-5 shadow-[inset_0_1px_0_var(--divider-subtle)]">
-                    <Link
-                      href={`/contact?service=careers&role=${encodeURIComponent(
-                        track.title
-                      )}`}
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-ink px-5 py-2.5 text-sm font-semibold text-canvas shadow-rupal-xs transition-all hover:bg-crimson hover:text-white hover:shadow-rupal-crimson"
+                  <div className="mt-7 flex flex-wrap gap-3 pt-5 shadow-[inset_0_1px_0_var(--divider-subtle)]">
+                    <a
+                      href={getMailtoUrl(`Talent Network: ${track.title}`)}
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-ink px-5 py-2.5 text-sm font-semibold text-canvas shadow-rupal-xs transition-all hover:bg-crimson hover:text-white"
                     >
-                      Express Interest
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
+                      <Mail className="h-4 w-4" aria-hidden="true" />
+                      Email Profile
+                    </a>
+                    <a
+                      href={getWhatsAppUrl(
+                        `Hello Rupal Technologies Limited, I would like to connect regarding the ${track.title} discipline.`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-subtle px-4 py-2.5 text-sm font-semibold text-ink shadow-rupal-xs transition-all hover:text-crimson-text"
+                    >
+                      <WhatsAppIcon className="h-4 w-4 text-crimson-text" />
+                      WhatsApp
+                    </a>
                   </div>
                 </div>
               </Reveal>
@@ -152,12 +159,11 @@ export default function CareersPage() {
       </section>
 
       <CtaBanner
-        eyebrow="Don't see your track?"
-        headline="Introduce yourself"
-        highlight="directly."
-        description="Send us a note describing what you love building, with links to relevant projects or engineering writing."
-        primaryLabel="Send General Introduction"
-        primaryHref="/contact?service=careers"
+        eyebrow="Introduce Yourself"
+        headline="Ready to collaborate"
+        highlight="with us?"
+        primaryLabel="Message on WhatsApp"
+        whatsappMessage="Hello Rupal Technologies Limited, I would like to introduce myself for future engineering collaborations."
       />
     </>
   );
